@@ -2,18 +2,369 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Redirecting...</title>
-<script>
-  // Only redirect if we're at the root path
-  if (window.location.pathname === '/' || window.location.pathname === '') {
-    // Redirect to guns.lol
-    window.location.href = 'https://guns.lol/dragsterjack';
-  }
-  // Otherwise, let the page load normally (for subpaths like /music, /aura, etc.)
-</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dragsterjack</title>
+<meta name="description" content="Dragsterjack's home base: see when he's live on Twitch or Kick, watch the newest YouTube video, play clips and find every link.">
+<meta name="theme-color" content="#c9bda3">
+<meta property="og:title" content="Dragsterjack">
+<meta property="og:description" content="Live status, newest video, clips and every link.">
+<meta property="og:image" content="https://dragsterjack.com/logo.png">
+<meta property="og:url" content="https://dragsterjack.com/">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+@font-face{font-family:"Jersey 10";src:url(assets/jersey-10.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(assets/courier-prime.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Courier Prime";font-weight:700;src:url(assets/courier-prime-bold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Gochi Hand";src:url(assets/gochi-hand.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--case:#c9bda3;--case-hi:#e6dcc6;--case-lo:#94886f;--case-ink:#3c3527;
+--blue:#1c1a9e;--night:#100e5c;--win:#b6b3ab;--win-hi:#efede6;--win-lo:#6f6c65;--ink:#0c0b14;
+--amber:#ffb03a;--red:#e2382d;--green:#2fd45f;--pix:"Jersey 10",Impact,sans-serif;--body:"Courier Prime","Courier New",monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--case);color:var(--ink);font:16px/1.45 var(--body);overflow-x:clip}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h2,h3{font-weight:400}
+
+/* the computer */
+.case{padding:clamp(10px,2.4vw,34px);padding-left:max(10px,2.4vw,env(safe-area-inset-left,0px));padding-right:max(10px,2.4vw,env(safe-area-inset-right,0px));background:linear-gradient(180deg,var(--case-hi),var(--case) 160px)}
+.screen{position:relative;border-radius:14px;border:clamp(6px,1vw,14px) solid;border-color:#8d816a #b3a78d #e9e0cc #a2967c;background-color:var(--blue);
+background-image:radial-gradient(#3532c4 1px,transparent 1.4px);background-size:6px 6px}
+.lines{position:absolute;inset:0;pointer-events:none;border-radius:8px;z-index:6;background:repeating-linear-gradient(0deg,rgba(0,0,30,.055) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 60px rgba(0,0,40,.55)}
+
+/* live strip */
+.onair{display:block;text-align:center;background:var(--red);color:#fff;font:24px/1 var(--pix);padding:12px 14px;text-decoration:none;border-radius:7px 7px 0 0}
+.onair:hover{text-decoration:underline}
+
+/* hero */
+.hero{position:relative;height:clamp(430px,48vw,560px);overflow:hidden;border-radius:7px 7px 0 0}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.hero h1{position:absolute;left:0;right:0;top:clamp(26px,5vw,56px);text-align:center;font:400 clamp(72px,16.4vw,218px)/.8 var(--pix);
+background:linear-gradient(180deg,#fff 0 30%,#b9c4ff 30% 48%,#6f78ee 48% 66%,#a24fb0 66%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(4px 4px 0 #07053a)}
+.hero .me{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:66%;width:auto;max-width:none;image-rendering:pixelated}
+.tree{position:absolute;right:clamp(10px,12vw,190px);bottom:0;height:62%;display:flex;flex-direction:column;align-items:center}
+.tree svg{height:100%;width:auto;display:block}
+.lamp{fill:#2a2740}
+.tree.wait .am{animation:amb 1.2s steps(1) infinite}.tree.wait .a2{animation-delay:.2s}.tree.wait .a3{animation-delay:.4s}
+@keyframes amb{0%{fill:var(--amber)}35%{fill:#2a2740}}
+.tree.off .rd{fill:var(--red)}.tree.on .gn{fill:var(--green)}.tree.on .st{fill:var(--amber)}
+.sign{position:absolute;left:clamp(10px,9vw,150px);bottom:clamp(40px,7vw,90px);width:clamp(96px,17vw,210px);background:#07053a;border:3px solid #e9e6ff;color:#fff;padding:10px;text-align:center;font:clamp(17px,2.2vw,27px)/1 var(--pix)}
+.sign b{display:block;font-weight:400;font-size:clamp(32px,4.8vw,60px);line-height:.9;color:var(--red)}
+.sign.on b{color:var(--green)}.sign.wait b{color:var(--amber);font-size:clamp(24px,3.4vw,42px)}
+
+/* menu bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--win);border-block:3px solid;border-color:var(--win-hi) transparent var(--ink);display:flex;align-items:center;gap:6px;padding:6px 10px;overflow-x:auto;scrollbar-width:none}
+.bar::-webkit-scrollbar{display:none}
+.bar .t{margin-left:auto;padding-left:12px;white-space:nowrap;font:22px/1 var(--pix)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:4px 16px;font:24px/1 var(--pix);color:var(--ink);background:var(--win);text-decoration:none;cursor:pointer;border:3px solid;border-color:var(--win-hi) var(--win-lo) var(--win-lo) var(--win-hi);outline:1px solid var(--ink);outline-offset:0;border-radius:0;flex:none;-webkit-appearance:none;appearance:none}
+.btn:hover{background:#c8c5bd}
+.btn:active,.btn[aria-pressed=true]{border-color:var(--win-lo) var(--win-hi) var(--win-hi) var(--win-lo);background:#a19e96}
+.btn:focus-visible{outline:3px solid var(--amber)}
+.btn svg{width:20px;height:20px;fill:currentColor;flex:none}
+.btn.go{background:var(--blue);color:#fff;border-color:#6a67e8 #0b0958 #0b0958 #6a67e8}.btn.go:hover{background:#2b28c0}
+.btn.hot{background:var(--red);color:#fff;border-color:#ff8b82 #84130c #84130c #ff8b82}
+
+/* windows */
+main{max-width:1120px;margin:auto;padding:34px clamp(12px,3vw,36px) 48px;display:grid;gap:44px}
+.win{position:relative;background:var(--win);padding:7px;filter:none}
+.win::after{content:"";position:absolute;z-index:-1;left:10px;top:10px;right:-10px;bottom:-10px;background:conic-gradient(#07053a 25%,transparent 0 50%,#07053a 0 75%,transparent 0) 0 0/4px 4px}
+main{position:relative;z-index:0}
+.in{border:5px double var(--ink);padding:26px clamp(12px,2.4vw,26px) 22px}
+.win>h2,.win>.h{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--win);padding:0 14px;font:26px/22px var(--pix);white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sp{justify-content:space-between}
+.big{font:clamp(34px,5vw,56px)/.95 var(--pix)}
+.note{font-size:15px}
+
+.live{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+.live article{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center}
+.live .pic{position:relative;display:block;aspect-ratio:16/9;background:#07053a;border:3px solid var(--ink)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic .face{object-fit:contain;image-rendering:pixelated;padding-top:8%}
+.pic i{position:absolute;left:8px;top:8px;background:var(--red);color:#fff;font:normal 24px/1 var(--pix);padding:4px 10px}
+.txt{display:grid;gap:12px;justify-items:start}
+.txt p{overflow-wrap:anywhere}
+
+.tv{position:relative;aspect-ratio:16/9;background:#000;border:3px solid var(--ink);overflow:hidden}
+.tv iframe,.tv>img,.tv .play{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.tv .play{background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.tv .play span{font:32px/1 var(--pix);color:#fff;background:var(--red);border:3px solid #fff;padding:12px 22px;box-shadow:5px 5px 0 #000}
+.tv .play:hover span{background:#ff5146}
+.tv .sim{position:absolute;left:0;right:0;bottom:0;background:rgba(7,5,58,.9);color:#fff;font-size:13px;line-height:1.3;padding:7px 10px}
+.vid{display:grid;gap:18px}
+
+/* clip shelf */
+.deck{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px}
+.now{display:grid;gap:14px;align-content:start}
+.now h3{font:32px/1 var(--pix);overflow-wrap:anywhere}
+.shelf{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 6px 16px;margin:22px -4px 0}
+.disk{flex:none;width:168px;height:172px;scroll-snap-align:start;position:relative;border:0;padding:0;cursor:pointer;background:#25232f;color:var(--ink);clip-path:polygon(0 0,92% 0,100% 8%,100% 100%,0 100%);text-align:left}
+.disk::before{content:"";position:absolute;top:0;left:26%;width:46%;height:34px;background:linear-gradient(90deg,#cfcdd6 0 62%,#25232f 62% 82%,#a9a7b3 82%)}
+.disk>span{position:absolute;left:12px;right:12px;top:44px;bottom:0;background:#f3efe2;display:flex;flex-direction:column}
+.disk img{width:100%;height:78px;object-fit:cover;flex:none}
+.disk em{font:normal 18px/1.05 "Gochi Hand",cursive;margin:5px 7px 0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;max-height:38px;overflow-wrap:anywhere}
+.disk:nth-child(4n+2){background:#2f2cc0}.disk:nth-child(4n+3){background:#8c2f7d}.disk:nth-child(4n){background:#b8402f}
+.disk[aria-current=true]>span{background:var(--amber)}
+.disk:focus-visible{outline-offset:-4px}
+
+/* links */
+.links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.link{display:flex;width:100%;gap:14px;align-items:center;min-height:92px;padding:8px;text-align:left;text-decoration:none;color:var(--ink);background:none;border:3px solid transparent;font:inherit;cursor:pointer}
+.link svg.fd{width:70px;height:72px;flex:none;transition:transform .12s steps(3)}
+.link:hover{border-color:var(--ink);background:#c8c5bd}.link:hover .fd{transform:translateY(-6px)}
+.link b{display:block;font:400 30px/1 var(--pix)}
+.link small{font-size:15px;overflow-wrap:anywhere}
+footer{color:#fff;text-align:center;padding:4px 16px 34px}
+
+/* chin */
+.chin{max-width:1240px;margin:auto;display:grid;grid-template-columns:1fr auto 1fr;gap:26px;align-items:center;padding:28px clamp(6px,2vw,24px) max(24px,env(safe-area-inset-bottom,0px));color:var(--case-ink)}
+.badge{font:38px/1 var(--pix)}
+.sticky{justify-self:center;background:#ffe06a;font:22px/1.05 "Gochi Hand",cursive;padding:14px 16px 18px;transform:rotate(-3deg);box-shadow:2px 3px 0 rgba(60,50,30,.35)}
+.drive{justify-self:end;width:min(100%,330px);height:74px;position:relative;background:var(--case-hi);border:3px solid;border-color:var(--case-lo) #fff8e6 #fff8e6 var(--case-lo)}
+.drive::before{content:"";position:absolute;left:18px;right:18px;top:22px;height:11px;background:#1b1712}
+.drive::after{content:"";position:absolute;left:36%;right:36%;top:14px;height:27px;background:#1b1712;border-radius:3px}
+.drive i{position:absolute;left:20px;bottom:10px;width:16px;height:8px;background:#5b2018}
+.drive.on i{background:var(--green)}
+.drive u{position:absolute;right:18px;bottom:8px;width:36px;height:13px;background:var(--case);border:2px solid;border-color:#fff8e6 var(--case-lo) var(--case-lo) #fff8e6}
+
+/* newest video popup */
+.pop{position:fixed;z-index:20;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 32px));background:var(--win);padding:5px;border:2px solid var(--ink);box-shadow:7px 7px 0 rgba(7,5,58,.75);animation:open .25s steps(4)}
+@keyframes open{from{clip-path:inset(50% 50% 50% 50%)}to{clip-path:inset(0 0 0 0)}}
+.pop header{display:flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:2px 2px 2px 10px;font:24px/1 var(--pix);margin-bottom:5px}
+.pop header .btn{margin-left:auto;min-width:44px;padding:0}
+.pop .row{padding:8px 4px 4px;gap:8px;flex-wrap:nowrap}
+.pop .row .btn{font-size:21px;padding:2px 10px}
+.pop p{flex:1;font-size:14px;line-height:1.25;font-weight:700}
+
+.toast{position:fixed;z-index:30;left:50%;top:max(80px,env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;font:24px/1 var(--pix);border:2px solid #fff;max-width:90vw}
+
+@media(max-width:820px){.live article,.deck{grid-template-columns:minmax(0,1fr)}.links{grid-template-columns:repeat(2,minmax(0,1fr))}.chin{grid-template-columns:1fr auto}.drive{grid-column:1/-1;justify-self:stretch;width:100%}}
+@media(max-width:560px){.links{grid-template-columns:minmax(0,1fr);gap:4px}.hero .me{height:52%;left:47%}.tree{height:52%;right:6px}.sign{left:8px;bottom:auto;top:112px;width:112px}.win>h2{font-size:24px}.bar .t{display:none}.badge{font-size:30px}.sticky{font-size:19px;padding:10px 12px 14px}.chin{gap:18px 10px}.onair{font-size:20px}.bar{gap:5px;padding-inline:6px}.bar .btn{padding-inline:11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <p>Redirecting...</p>
+
+<div class="case">
+<div class="screen">
+  <div class="lines"></div>
+  <a class="onair" id="onair" hidden target="_blank" rel="noopener"></a>
+  <header class="hero" id="home">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <h1>Dragsterjack</h1>
+    <div class="sign wait" id="sign" role="status"><span>Right now</span><b>Checking</b></div>
+    <img class="me" src="assets/logo-pixel.png" width="132" height="180" alt="Dragsterjack's logo: a person in a gray shirt and a dark motocross helmet with goggles">
+    <div class="tree wait" id="tree" aria-hidden="true">
+      <svg viewBox="0 0 60 180" shape-rendering="crispEdges">
+        <path d="M27 150h6v30h-6zM18 174h24v6H18z" fill="#07053a"/><path d="M10 4h40v148H10z" fill="#07053a"/><path d="M13 7h34v142H13z" fill="#4a4768"/><path d="M13 7h4v142h-4z" fill="#77749a"/>
+        <g class="st lamp"><path class="st lamp" d="M21 12h6v6h-6zM34 12h6v6h-6z"/></g>
+        <path class="lamp am" d="M24 24h13v4h4v13h-4v4H24v-4h-4V28h4z"/><path class="lamp am a2" d="M24 49h13v4h4v13h-4v4H24v-4h-4V53h4z"/><path class="lamp am a3" d="M24 74h13v4h4v13h-4v4H24v-4h-4V78h4z"/>
+        <path class="lamp gn" d="M24 99h13v4h4v13h-4v4H24v-4h-4v-13h4z"/><path class="lamp rd" d="M24 124h13v4h4v13h-4v4H24v-4h-4v-13h4z"/>
+      </svg>
+    </div>
+  </header>
+
+  <nav class="bar" aria-label="Main">
+    <a class="btn" href="#live" id="navlive">Live</a><a class="btn" href="#video">Video</a><a class="btn" href="#clips">Clips</a><a class="btn" href="#links">Links</a>
+    <span class="t" id="clock"></span>
+  </nav>
+
+  <main>
+    <section class="win" id="live"><h2>Live</h2><div class="in">
+      <div class="live" id="livebox"><p>Checking Twitch and Kick…</p></div>
+    </div></section>
+
+    <section class="win" id="video"><h2>Newest video</h2><div class="in vid">
+      <div class="tv" id="ytmain"></div>
+      <div class="row sp"><div><h3 class="big" id="yttitle"></h3><p class="note" id="ytdate"></p></div>
+      <a class="btn" href="https://www.youtube.com/@dragsterjack" target="_blank" rel="noopener">More on YouTube</a></div>
+    </div></section>
+
+    <section class="win" id="clips"><h2>Clips</h2><div class="in">
+      <div class="deck">
+        <div class="tv" id="cliptv"></div>
+        <div class="now"><h3 id="cliptitle"></h3><p class="note" id="clipmeta"></p>
+          <div class="row"><button class="btn go" id="sound" aria-pressed="false">Turn sound on</button></div>
+          <div class="row"><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next</button></div>
+          <div class="row" role="group" aria-label="Sort clips"><button class="btn" id="byviews" aria-pressed="true">Most viewed</button><button class="btn" id="bynew" aria-pressed="false">Newest</button></div>
+        </div>
+      </div>
+      <div class="shelf" id="shelf" aria-label="Pick a clip"></div>
+    </div></section>
+
+    <section class="win" id="links"><h2>Links</h2><div class="in"><ul class="links" id="linkbox"></ul></div></section>
+  </main>
+  <footer>© <span id="yr">2026</span> Dragsterjack</footer>
+</div>
+<div class="chin">
+  <span class="badge">dragsterjack</span>
+  <span class="sticky">Rule 1:<br>be nice, generally</span>
+  <div class="drive" id="drive" aria-hidden="true"><i></i><u></u></div>
+</div>
+</div>
+
+<aside class="pop" id="pop" hidden aria-label="Newest video">
+  <header>Newest video<button class="btn" id="popx" aria-label="Close newest video">X</button></header>
+  <div class="tv" id="poptv"></div>
+  <div class="row"><p id="poptitle"></p><button class="btn go" id="popsound" aria-pressed="false">Sound on</button></div>
+</aside>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const P=window.DJ_PREVIEW||null; // only set in the review copy
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TW='dragsterjackirl',KICK='dragsterjackirl',YT='PfQUyo8q2pJUFelebz3Z3w';
+const ICON={"x": "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z", "tiktok": "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z", "twitch": "M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z", "kick": "M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z", "discord": "M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z", "roblox": "M18.926 23.998 0 18.892 5.075.002 24 5.108ZM15.348 10.09l-5.282-1.453-1.414 5.273 5.282 1.453z", "epicgames": "M3.537 0C2.165 0 1.66.506 1.66 1.879V18.44a4.262 4.262 0 00.02.433c.031.3.037.59.316.92.027.033.311.245.311.245.153.075.258.13.43.2l8.335 3.491c.433.199.614.276.928.27h.002c.314.006.495-.071.928-.27l8.335-3.492c.172-.07.277-.124.43-.2 0 0 .284-.211.311-.243.28-.33.285-.621.316-.92a4.261 4.261 0 00.02-.434V1.879c0-1.373-.506-1.88-1.878-1.88zm13.366 3.11h.68c1.138 0 1.688.553 1.688 1.696v1.88h-1.374v-1.8c0-.369-.17-.54-.523-.54h-.235c-.367 0-.537.17-.537.539v5.81c0 .369.17.54.537.54h.262c.353 0 .523-.171.523-.54V8.619h1.373v2.143c0 1.144-.562 1.71-1.7 1.71h-.694c-1.138 0-1.7-.566-1.7-1.71V4.82c0-1.144.562-1.709 1.7-1.709zm-12.186.08h3.114v1.274H6.117v2.603h1.648v1.275H6.117v2.774h1.74v1.275h-3.14zm3.816 0h2.198c1.138 0 1.7.564 1.7 1.708v2.445c0 1.144-.562 1.71-1.7 1.71h-.799v3.338h-1.4zm4.53 0h1.4v9.201h-1.4zm-3.13 1.235v3.392h.575c.354 0 .523-.171.523-.54V4.965c0-.368-.17-.54-.523-.54zm-3.74 10.147a1.708 1.708 0 01.591.108 1.745 1.745 0 01.49.299l-.452.546a1.247 1.247 0 00-.308-.195.91.91 0 00-.363-.068.658.658 0 00-.28.06.703.703 0 00-.224.163.783.783 0 00-.151.243.799.799 0 00-.056.299v.008a.852.852 0 00.056.31.7.7 0 00.157.245.736.736 0 00.238.16.774.774 0 00.303.058.79.79 0 00.445-.116v-.339h-.548v-.565H7.37v1.255a2.019 2.019 0 01-.524.307 1.789 1.789 0 01-.683.123 1.642 1.642 0 01-.602-.107 1.46 1.46 0 01-.478-.3 1.371 1.371 0 01-.318-.455 1.438 1.438 0 01-.115-.58v-.008a1.426 1.426 0 01.113-.57 1.449 1.449 0 01.312-.46 1.418 1.418 0 01.474-.309 1.58 1.58 0 01.598-.111 1.708 1.708 0 01.045 0zm11.963.008a2.006 2.006 0 01.612.094 1.61 1.61 0 01.507.277l-.386.546a1.562 1.562 0 00-.39-.205 1.178 1.178 0 00-.388-.07.347.347 0 00-.208.052.154.154 0 00-.07.127v.008a.158.158 0 00.022.084.198.198 0 00.076.066.831.831 0 00.147.06c.062.02.14.04.236.061a3.389 3.389 0 01.43.122 1.292 1.292 0 01.328.17.678.678 0 01.207.24.739.739 0 01.071.337v.008a.865.865 0 01-.081.382.82.82 0 01-.229.285 1.032 1.032 0 01-.353.18 1.606 1.606 0 01-.46.061 2.16 2.16 0 01-.71-.116 1.718 1.718 0 01-.593-.346l.43-.514c.277.223.578.335.9.335a.457.457 0 00.236-.05.157.157 0 00.082-.142v-.008a.15.15 0 00-.02-.077.204.204 0 00-.073-.066.753.753 0 00-.143-.062 2.45 2.45 0 00-.233-.062 5.036 5.036 0 01-.413-.113 1.26 1.26 0 01-.331-.16.72.72 0 01-.222-.243.73.73 0 01-.082-.36v-.008a.863.863 0 01.074-.359.794.794 0 01.214-.283 1.007 1.007 0 01.34-.185 1.423 1.423 0 01.448-.066 2.006 2.006 0 01.025 0zm-9.358.025h.742l1.183 2.81h-.825l-.203-.499H8.623l-.198.498h-.81zm2.197.02h.814l.663 1.08.663-1.08h.814v2.79h-.766v-1.602l-.711 1.091h-.016l-.707-1.083v1.593h-.754zm3.469 0h2.235v.658h-1.473v.422h1.334v.61h-1.334v.442h1.493v.658h-2.255zm-5.3.897l-.315.793h.624zm-1.145 5.19h8.014l-4.09 1.348z", "instagram": "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077", "youtube": "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"};
+const day=d=>new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+
+/* Shown right away, and kept if a service can't be reached. */
+let video={id:'WoaMbWTIJ2w',title:'Dragsterjack Decorates Room for Christmas!',date:'2026-12-18T23:58:24Z'};
+const TH=a=>'https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/'+a+'/landscape/thumb/thumb-0000000000-1920x1080.jpg';
+let clips=[
+['BenevolentDoubtfulMelonOSsloth-M6kAYh-mT9BX1Z9I','SNOW BALLLLLLLLL',30,'2026-07-08T01:48:04Z','EA Sports College Football 27','76818bc7-20a7-43d6-afee-7d7e80124fee'],
+['RealBigWrenFreakinStinkin-xn7oFkkm4InyYMRa','WHO is bro feelin like',20,'2026-07-07T02:01:10Z','Just Chatting','7f86f0d9-eecd-42f7-b6b7-cd5996455c53'],
+['LongFitOtterOMGScoots-WMTTXjWVtg4v8AkP','Never watched soccer in his life by the way',17,'2026-07-07T02:07:14Z','Just Chatting','c89d7b2b-5226-4fbc-8ce3-aaac96f92377'],
+['KitschyPowerfulDadAllenHuhu-iTxME5KaNTwEjLvR','Bro is NOT in CFB',13,'2026-07-08T01:37:33Z','EA Sports College Football 27','0a84862a-e8c2-4dff-851c-7a6e8ed4702c'],
+['AttractiveGlamorousRingKappaClaus-n3YeHa974VSBnGCi','Drake lover',13,'2026-07-15T21:05:19Z','','26cd88c5-a181-472b-abe9-2b63bee82fdc'],
+['CrispyTsundereKeyboardDoubleRainbow-eQg7QZ5ia8rWFSRL','WHAT does bro have against EA?',12,'2026-07-08T01:40:50Z','EA Sports College Football 27','d74d4d2a-78c3-4c66-83b1-5592eb45559a'],
+['ShortAggressiveSharkResidentSleeper-bHpVCFVKl2h0b19R','IS BRO BEEFING WITH A RING LIGHT?!',10,'2026-07-08T01:44:02Z','EA Sports College Football 27','7b6493d0-b62d-4be5-8b48-b98b1f5ba925'],
+['TenaciousCarelessBearPastaThat-Zx9XMZehfwSzloz-','rap battle',8,'2026-07-13T01:04:51Z','Just Chatting','8c1cc536-c3fd-459c-b4d9-29c51137b8d5'],
+['ObliviousLaconicCougarPeteZarollTie-dvBtbnpxuA3ivRcQ','ig hes in streamer u',7,'2026-07-15T19:32:25Z','Just Chatting','fd3fd421-7c04-4405-9a7f-84bf80c14a44']
+].map((c,i)=>({slug:c[0],title:c[1],views:c[2],date:c[3],game:c[4],thumb:P?P.thumbs[i]:TH(c[5])}));
+
+/* ---------- sky: a dithered drag strip at dusk ---------- */
+const sky=$('sky');
+function paint(){
+  const w=Math.ceil(sky.clientWidth/3),h=Math.ceil(sky.clientHeight/3);if(!w||!h||(sky.width===w&&sky.height===h))return;
+  sky.width=w;sky.height=h;const g=sky.getContext('2d'),im=g.createImageData(w,h),d=im.data;
+  const B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+  const pal=[[11,9,66],[21,18,110],[33,30,160],[62,58,204],[122,104,222],[226,132,92],[255,190,92]];
+  const hz=Math.round(h*.7);let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  const puffs=[];for(let c=0;c<Math.max(4,w/45);c++){const x=rnd()*w,y=h*(.1+rnd()*.42),n=4+rnd()*5;for(let k=0;k<n;k++)puffs.push([x+(k-n/2)*7,y-Math.sin(k/n*3.1)*4,9+rnd()*7,3+rnd()*3])}
+  const px=(x,y,v)=>{const t=(B[(y&3)*4+(x&3)]+.5)/16;const i=Math.max(0,Math.min(6,Math.floor(v+t))),c=pal[i],o=(y*w+x)*4;d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=255};
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    let v;
+    if(y<hz){const k=y/hz;v=k*k*3.4;const r=Math.hypot((x-w/2)/1.5,y-hz);v+=Math.max(0,1-r/(h*.42))*3.2;
+      for(const p of puffs){const q=((x-p[0])/p[2])**2+((y-p[1])/p[3])**2;if(q<1){v+=(1-q)*1.5;break}}
+      const m=hz-h*.07-Math.abs(Math.sin(x*.021+1)*h*.07)-Math.sin(x*.09)*2;if(y>m)v=.35+(y-m)/h*1.4;
+      if(y>hz-h*.035)v=.1;
+    }else{const k=(y-hz+1)/(h-hz),half=w*(.05+k*.52),x0=x-w/2;
+      if(Math.abs(x0)<half){v=.9+k*.7;if(Math.abs(Math.abs(x0)-half*.93)<.6+k*1.8)v=4.4;}
+      else v=.35+((x*13+y*7)%11<2?.8:0);}
+    px(x,y,v-.4);
+  }
+  g.putImageData(im,0,0);
+  g.fillStyle='#fff';for(let i=0;i<w/5;i++)g.fillRect(rnd()*w|0,rnd()*h*.36|0,1,1);
+  g.fillStyle='#ffd98a';for(let x=6;x<w;x+=16){if(Math.abs(x-w/2)<w*.07)continue;g.fillRect(x,hz-h*.11|0,3,2);g.fillStyle='#0b0942';g.fillRect(x+1,(hz-h*.11|0)+2,1,h*.11);g.fillStyle='#ffd98a'}
+}
+paint();const skyRO=new ResizeObserver(paint);skyRO.observe(sky);
+
+/* ---------- clock ---------- */
+const tick=()=>{$('clock').textContent=new Date().toLocaleString('en-US',{month:'numeric',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})};
+tick();setInterval(tick,10000);$('yr').textContent=new Date().getFullYear();
+let toastT;const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)};
+
+/* ---------- live status ---------- */
+const PLACES={twitch:{name:'Twitch',url:'https://www.twitch.tv/'+TW},kick:{name:'Kick',url:'https://kick.com/'+KICK}};
+const get=async(u,o)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(u,{...o,signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}};
+let last={title:'[6/10]🔫READY OR NOT🔫KRILLION🔫',date:'2026-12-20T16:43:33Z'};
+async function askTwitch(){const u=(await get('https://api.ivr.fi/v2/twitch/user?login='+TW))[0];if(u.lastBroadcast?.startedAt)last={title:u.lastBroadcast.title,date:u.lastBroadcast.startedAt};
+  const s=u.stream;return s?{title:s.title,viewers:s.viewersCount,game:s.game?.displayName,img:`https://static-cdn.jtvnw.net/previews-ttv/live_user_${TW}-640x360.jpg?t=${Math.floor(Date.now()/60000)}`}:null}
+async function askKick(){const s=(await get('https://kick.com/api/v2/channels/'+KICK)).livestream;return s&&s.is_live!==false?{title:s.session_title,viewers:s.viewer_count,game:s.categories?.[0]?.name,img:s.thumbnail?.url}:null}
+const watch=(k,cls='go')=>`<a class="btn ${cls}" href="${PLACES[k].url}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>${cls==='hot'?'Watch on ':''}${PLACES[k].name}</a>`;
+function showLive(on,known){
+  const keys=Object.keys(on),state=keys.length?'on':known?'off':'wait';
+  $('tree').className='tree '+(state==='wait'?'':state);$('sign').className='sign '+state;$('drive').className='drive '+state;
+  $('sign').querySelector('b').textContent=state==='on'?'Live':state==='off'?'Offline':'No signal';
+  const a=$('onair');a.hidden=!keys.length;
+  if(keys.length){a.href=PLACES[keys[0]].url;a.textContent=`Dragsterjack is live on ${keys.map(k=>PLACES[k].name).join(' and ')}. Watch now`}
+  $('navlive').classList.toggle('hot',!!keys.length);
+  document.title=keys.length?'Live now: Dragsterjack':'Dragsterjack';
+  $('livebox').innerHTML=keys.length?keys.map(k=>{const s=on[k];return `<article><a class="pic" href="${PLACES[k].url}" target="_blank" rel="noopener"><img ${s.img?'':'class="face"'} src="${esc(s.img||'assets/logo-pixel.png')}" alt="Dragsterjack's ${PLACES[k].name} stream"><i>Live</i></a><div class="txt"><h3 class="big">Live on ${PLACES[k].name}</h3><p><b>${esc(s.title)}</b></p><p>${[s.game&&'Playing '+esc(s.game),Number.isFinite(s.viewers)&&s.viewers+(s.viewers===1?' person':' people')+' watching'].filter(Boolean).join('<br>')}</p>${watch(k,'hot')}</div></article>`}).join('')
+  :`<div class="row sp"><div class="txt"><h3 class="big">${known?'Not live right now':"Couldn't check the stream"}</h3><p>${known?`Last stream was ${day(last.date)}:<br><b>${esc(last.title)}</b>`:'Open Twitch or Kick to see if Dragsterjack is on.'}</p></div><div class="row">${watch('twitch')}${watch('kick')}<button class="btn" id="again">Refresh</button></div></div>`;
+  const g=$('again');if(g)g.onclick=()=>{$('tree').className='tree wait';$('sign').className='sign wait';$('sign').querySelector('b').textContent='Checking';setTimeout(check,700)};
+  $('livebox').querySelectorAll('.pic img').forEach(i=>i.onerror=()=>{i.onerror=null;i.className='face';i.src=$('home').querySelector('.me').src});
+}
+async function check(){
+  if(P)return showLive(P.live||{},true);
+  const r=await Promise.allSettled([askTwitch(),askKick()]),on={};
+  if(r[0].value)on.twitch=r[0].value;if(r[1].value)on.kick=r[1].value;
+  showLive(on,r.some(x=>x.status==='fulfilled'));
+}
+setTimeout(check,P?900:0);setInterval(()=>{if(!document.hidden)check()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+
+/* ---------- players ---------- */
+const frame=(box,src,title,img)=>{
+  if(P){box.innerHTML=`<img src="${img}" alt="${esc(title)}"><p class="sim">Preview picture. The real video plays here on dragsterjack.com.</p>`;return null}
+  const f=document.createElement('iframe');f.src=src;f.title=title;f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';box.replaceChildren(f);return f};
+const ytSrc=m=>`https://www.youtube.com/embed/${encodeURIComponent(video.id)}?autoplay=1&mute=${m}&playsinline=1&rel=0&enablejsapi=1`;
+const ytImg=()=>P?P.yt:`https://i.ytimg.com/vi/${encodeURIComponent(video.id)}/hqdefault.jpg`;
+
+/* newest video */
+let popF=null;
+const closePop=()=>{$('pop').hidden=true;$('poptv').replaceChildren();popF=null};
+function drawVideo(){
+  $('yttitle').textContent=video.title;$('ytdate').textContent=day(video.date);
+  $('ytmain').innerHTML=`<img src="${ytImg()}" alt=""><button class="play" aria-label="Play ${esc(video.title)}"><span>Play</span></button>`;
+  $('ytmain').querySelector('button').onclick=()=>{closePop();frame($('ytmain'),ytSrc(0),video.title,ytImg())};
+}
+function openPop(){
+  try{if(!P&&sessionStorage.getItem('dj-pop')===video.id)return}catch{}
+  $('poptitle').textContent=video.title;$('pop').hidden=false;popF=frame($('poptv'),ytSrc(1),video.title,ytImg());
+}
+$('popx').onclick=()=>{closePop();try{sessionStorage.setItem('dj-pop',video.id)}catch{}};
+$('popsound').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Sound off':'Sound on';
+  popF?.contentWindow.postMessage(JSON.stringify({event:'command',func:on?'unMute':'mute',args:[]}),'https://www.youtube.com')};
+(async()=>{
+  drawVideo();
+  if(!P){try{ // UULF = this channel's full videos only, no Shorts or stream replays
+    const r=await get('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://www.youtube.com/feeds/videos.xml?playlist_id=UULF'+YT));
+    const v=(r.items||[]).sort((a,b)=>b.pubDate.localeCompare(a.pubDate))[0],id=v&&v.guid.split(':').pop();
+    if(id&&id!==video.id){video={id,title:new DOMParser().parseFromString(v.title,'text/html').body.textContent,date:v.pubDate.replace(' ','T')+'Z'};drawVideo()}
+  }catch{}}
+  setTimeout(openPop,1500);
+})();
+
+/* ---------- clips ---------- */
+let order=[],at=0,sound=false,seen=false;
+function sortClips(k){order=[...clips].sort(k==='new'?(a,b)=>b.date.localeCompare(a.date):(a,b)=>b.views-a.views).slice(0,16);
+  $('byviews').setAttribute('aria-pressed',k!=='new');$('bynew').setAttribute('aria-pressed',k==='new');
+  $('shelf').innerHTML=order.map((c,i)=>`<button class="disk" data-i="${i}" title="${esc(c.title)}"><span><img src="${esc(c.thumb)}" alt="" loading="lazy"><em>${esc(c.title)}</em></span></button>`).join('');play(0,false)}
+function play(i,scroll=true){at=(i+order.length)%order.length;const c=order[at];
+  $('cliptitle').textContent=c.title;$('clipmeta').textContent=[c.game,c.views+' views',day(c.date)].filter(Boolean).join(', ');
+  [...$('shelf').children].forEach((d,n)=>d.setAttribute('aria-current',n===at));
+  if(scroll){const d=$('shelf').children[at];$('shelf').scrollTo({left:d.offsetLeft-$('shelf').offsetLeft-20,behavior:'smooth'})}
+  if(seen)frame($('cliptv'),`https://clips.twitch.tv/embed?clip=${encodeURIComponent(c.slug)}&parent=dragsterjack.com&parent=www.dragsterjack.com&autoplay=true&muted=${!sound}`,c.title,c.thumb);
+}
+$('shelf').onclick=e=>{const d=e.target.closest('.disk');if(d)play(+d.dataset.i)};
+$('prev').onclick=()=>play(at-1);$('next').onclick=()=>play(at+1);
+$('byviews').onclick=()=>sortClips('views');$('bynew').onclick=()=>sortClips('new');
+$('sound').onclick=e=>{sound=!sound;e.currentTarget.setAttribute('aria-pressed',sound);e.currentTarget.textContent=sound?'Turn sound off':'Turn sound on';play(at)};
+sortClips('views');
+const clipIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){clipIO.disconnect();seen=true;play(at,false)}},{threshold:.3});
+clipIO.observe($('cliptv'));
+if(!P)(async()=>{try{
+  const r=await get('https://gql.twitch.tv/gql',{method:'POST',headers:{'Client-ID':'kimne78kx3ncx6brgo4mv6wki5h1ko'},body:JSON.stringify({query:`query{user(login:"${TW}"){clips(first:50,criteria:{period:ALL_TIME,sort:VIEWS_DESC}){edges{node{slug title viewCount createdAt thumbnailURL(width:480,height:272) game{name}}}}}}`})});
+  const n=r.data.user.clips.edges.map(({node:c})=>({slug:c.slug,title:c.title,views:c.viewCount,date:c.createdAt,game:c.game?.name,thumb:c.thumbnailURL}));
+  if(n.length&&!seen){clips=n;sortClips('views')}else if(n.length)clips=n;
+}catch{}})();
+
+/* ---------- links ---------- */
+const L=[['twitch','Twitch',TW,PLACES.twitch.url,'#7a3fd0'],['kick','Kick',KICK,PLACES.kick.url,'#1f8f3a'],['youtube','YouTube','dragsterjack','https://www.youtube.com/@dragsterjack','#c22a20'],
+['tiktok','TikTok','dragsterjackclips','https://www.tiktok.com/@dragsterjackclips','#17161f'],['instagram','Instagram','dragsterjackk','https://www.instagram.com/dragsterjackk/','#b93a86'],['x','X','dragsterjackirl','https://x.com/dragsterjackirl','#3b3a45'],
+['discord','Discord','dragsterjack',null,'#4752c4'],['roblox','Roblox','dragsterjackk','https://www.roblox.com/users/4245756675/profile','#2b6cb0'],['epicgames','Epic Games','dragsterjack',null,'#2a2a2a']];
+const disk=(k,c)=>`<svg class="fd" viewBox="0 0 70 72" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h62l8 8v64H0z" fill="#0c0b14"/><path d="M3 3h58l6 6v60H3z" fill="${c}"/><path d="M17 3h34v20H17z" fill="#d4d2da"/><path d="M39 6h7v14h-7z" fill="${c}"/><path d="M9 29h52v40H9z" fill="#f3efe2"/><path d="M9 29h52v3H9z" fill="${c}"/><svg x="23" y="38" width="24" height="24" viewBox="0 0 24 24" shape-rendering="auto"><path d="${ICON[k]}" fill="#0c0b14"/></svg></svg>`;
+$('linkbox').innerHTML=L.map(([k,n,h,u,c])=>`<li>${u?`<a class="link" href="${u}" target="_blank" rel="noopener">`:`<button class="link" data-copy="${h}" data-n="${n}">`}${disk(k,c)}<span><b>${n}</b><small>${h}${u?'':'<br>Tap to copy username'}</small></span>${u?'</a>':'</button>'}</li>`).join('');
+$('linkbox').onclick=async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);toast(b.dataset.n+' username copied')}catch{toast(b.dataset.n+': '+b.dataset.copy)}};
+if(P){P.check=check}
+}
+</script>
 </body>
 </html>
