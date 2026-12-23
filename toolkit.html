@@ -7,100 +7,110 @@
 <meta name="description" content="Dragsterjack's stream control panel.">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#14161b">
+<meta name="theme-color" content="#0a0c0f">
 <link rel="icon" type="image/png" href="logo.png">
 <style>
-:root{color-scheme:dark;--bg:#14161b;--card:#1d2027;--up:#262a33;--line:#333844;--ink:#eef0f4;--dim:#a7adb9;--btn:#303643;--blue:#3d5fe0;--green:#1a7f45;--red:#cb3535;--amber:#f2b134}
+:root{color-scheme:dark;--bg:#0e1013;--bar:#0a0c0f;--card:#191c21;--head:#22262d;--up:#2f353e;--line:#343a45;--field:#0f1115;--edge:#5b6472;--ink:#f1f3f5;--dim:#b3bac5;--btn:#0d7a83;--btnh:#11919b;--quiet:#323844;--quieth:#3f4756;--off:#8d95a3;--blue:#0d7a83;--green:#1b8047;--greenh:#219755;--red:#c93440;--redh:#dd4551;--amber:#ffc94d;--amberh:#ffd77a;--onamber:#241700;--link:#6fd6de;--plot:#4fd0da;--tick:#2ab3be;--drop:#07080a;--warn:#ffc94d}
+[data-look=navy]{--bg:#0f0d2b;--bar:#07053a;--card:#201d4a;--head:#2b2762;--up:#37327c;--line:#3f3a86;--field:#141133;--edge:#6a65b8;--ink:#fff8e6;--dim:#c3bfdf;--btn:#5a55dc;--btnh:#6d68ee;--quiet:#3a3580;--quieth:#474198;--off:#9a95c4;--blue:#5a55dc;--link:#b9b6ff;--plot:#a5a2ff;--tick:#8b87ff;--drop:#080621}
+[data-look=sun]{color-scheme:light;--bg:#fff;--bar:#fff;--card:#f3f5f7;--head:#e3e7ec;--up:#cfd6de;--line:#aeb7c2;--field:#fff;--edge:#4b5563;--ink:#07090c;--dim:#323a45;--btn:#075e66;--btnh:#084b52;--quiet:#3c4552;--quieth:#29303a;--off:#c8cfd8;--blue:#075e66;--green:#116234;--greenh:#0c4d28;--red:#a81f2b;--redh:#8a1621;--link:#075e66;--plot:#075e66;--tick:#075e66;--drop:#aeb7c2;--warn:#8a4b00}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 [hidden]{display:none!important}
 h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
-a{color:#a9b9ff}
-:focus-visible{outline:2px solid #a9b9ff;outline-offset:2px}
+a{color:var(--link)}
+::placeholder{color:var(--dim);opacity:.85}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 
-nav{position:sticky;top:0;z-index:5;background:#0f1115;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px;padding:6px max(14px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left));padding-top:max(6px,env(safe-area-inset-top))}
-nav h1{font-size:18px;margin-right:10px}
-nav button{background:none;border:0;color:var(--dim);font:inherit;min-height:44px;padding:0 12px;cursor:pointer;border-radius:8px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+nav{position:sticky;top:0;z-index:5;background:var(--bar);border-bottom:3px solid var(--btn);display:flex;align-items:center;gap:4px;padding:6px max(14px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left));padding-top:max(6px,env(safe-area-inset-top))}
+nav h1{font-size:21px;font-weight:800;margin-right:14px;display:flex;align-items:center;gap:10px}nav h1 img{width:40px;height:40px;display:block}
+nav button{background:none;border:0;color:var(--dim);font:inherit;font-size:17px;min-height:44px;padding:0 14px;cursor:pointer;border-radius:8px;display:flex;align-items:center;gap:7px;white-space:nowrap}
 nav button:hover{color:var(--ink)}
 nav [aria-current]{color:var(--ink);background:var(--up)}
 nav .to{margin-left:auto;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
-nav #power{color:var(--amber)}
-.strip{padding:10px 16px;text-align:center;background:var(--amber);color:#1b1300;font-weight:600}
+nav #power{color:var(--warn)}
+.strip{padding:10px 16px;text-align:center;background:var(--amber);color:var(--onamber);font-weight:600}
 .strip.job{background:var(--blue);color:#fff}
 
 main{width:100%;max-width:1500px;margin:0 auto;padding:16px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;grid-column:span 4}
-.card>header{display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 6px 4px 16px;border-bottom:1px solid var(--line)}
-.card h2{font-size:17px;font-weight:600;white-space:nowrap}
+.card{background:var(--card);border-radius:12px;grid-column:span 4;box-shadow:0 3px 0 var(--drop)}
+.card>header{display:flex;align-items:center;gap:10px;min-height:54px;padding:4px 6px 4px 18px;background:var(--head);border-radius:12px 12px 0 0}
+.card h2{font-size:20px;font-weight:700;white-space:nowrap;flex:none}
 .card>header small{color:var(--dim);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fold{margin-left:auto;width:44px;height:44px;background:none;border:0;color:var(--dim);cursor:pointer;display:grid;place-items:center;flex:none}
-.shut .fold svg{transform:rotate(180deg)}.shut>header{border-bottom:0}.shut .in{display:none}
-.in{padding:14px 16px 16px;display:grid;gap:12px}
+.shut .fold svg{transform:rotate(180deg)}.shut>header{border-radius:12px}.shut .in{display:none}
+.in{padding:16px 18px 18px;display:grid;gap:12px}
 #p-look{grid-column:span 7}#p-rate{grid-column:span 5}.half{grid-column:span 6}.full{grid-column:1/-1}
 
-button.b,a.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 16px;border:0;border-radius:7px;background:var(--btn);color:var(--ink);font:600 16px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-align:center}
-.b:hover{background:#3b4252}.b.go{background:var(--blue);color:#fff}.b.go:hover{background:#4c6cea}
-.b.start{background:var(--green);color:#fff}.b.start:hover{background:#1f9150}.b.stop{background:var(--red);color:#fff}.b.stop:hover{background:#dc4444}
-.b.fix{background:var(--amber);color:#1b1300}.b.fix:hover{background:#ffc454}
-.b:disabled{background:#23262e;color:#747b88;cursor:default}.b.busy{opacity:.6}
+button.b,a.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:6px 18px;border:0;border-radius:9px;background:var(--btn);color:#fff;font:700 18px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-align:center}
+.b:hover{background:var(--btnh)}.b.quiet,.item .b,.row .b:not(.go){background:var(--quiet)}.b.quiet:hover,.item .b:hover,.row .b:not(.go):hover{background:var(--quieth)}.item .b.go{background:var(--btn)}.item .b,.row .b{font-size:16px;min-height:46px}
+.b.start{background:var(--green);color:#fff}.b.start:hover{background:var(--greenh)}.b.stop{background:var(--red);color:#fff}.b.stop:hover{background:var(--redh)}
+.b.fix{background:var(--amber);color:var(--onamber)}.b.fix:hover{background:var(--amberh)}
+.b:disabled,.b:disabled:hover{background:var(--quiet);color:var(--off);cursor:default}.b.busy{opacity:.6}
 .b.wide{width:100%}
-.tag{font-size:13px;font-weight:600;line-height:1;padding:5px 8px;border-radius:5px;background:var(--red);color:#fff;white-space:nowrap}
-.tag.ok{background:var(--green)}.tag.mid{background:var(--amber);color:#1b1300}.tag.idle{background:#3a404d;color:var(--ink)}.tag.name{background:var(--green);overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:14px;font-weight:700;line-height:1;padding:6px 9px;border-radius:6px;background:var(--red);color:#fff;white-space:nowrap}
+.tag.ok{background:var(--green)}.tag.mid{background:var(--amber);color:var(--onamber)}.tag.idle{background:var(--quiet);color:#fff}.tag.name{background:var(--green);overflow:hidden;text-overflow:ellipsis}
 
+.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;order:-1}
+.stat{background:var(--card);border-radius:12px;box-shadow:0 3px 0 var(--drop);padding:12px 16px;display:grid;gap:3px;align-content:start;border-left:6px solid var(--quiet)}
+.stat dt{color:var(--dim);font-size:15px}.stat dd{font-size:22px;font-weight:800;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}.stat small{color:var(--dim);font-size:15px;line-height:1.3}
+.stat.ok{border-color:var(--green)}.stat.mid{border-color:var(--amber)}.stat.bad{border-color:var(--red);background:var(--card);color:inherit;border-radius:12px;padding:12px 16px}
+.move{display:none;margin-left:auto}.moving .move{display:flex}.moving .move+.fold{margin-left:0}.moving .card>header small{display:none}
 .live{display:grid;gap:9px}.live+.live{border-top:1px solid var(--line);padding-top:14px}
-.live h3{font-size:16px;font-weight:600;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.live h3{font-size:18px;font-weight:700;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}#pbtn .b{min-height:60px;font-size:20px}#pbtn .b:disabled{opacity:1}
 .nums{display:flex;flex-wrap:wrap;gap:4px 18px;font-variant-numeric:tabular-nums;color:var(--dim)}.nums b{color:var(--ink);font-weight:600}
 .note{color:var(--dim);font-size:15px}
 
 .ing{display:grid;gap:8px}.ing+.ing{border-top:1px solid var(--line);padding-top:12px}
 .ing .head{display:flex;align-items:center;gap:8px;min-height:30px}
-.ing h3{font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ing h3{font-size:18px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ing .tag:last-child{margin-left:auto}
 .mini{background:none;border:0;color:var(--dim);cursor:pointer;width:36px;height:36px;margin:-4px 0;display:grid;place-items:center;flex:none;border-radius:7px}.mini:hover{color:var(--ink)}
-.trio{display:grid;grid-template-columns:1.25fr 1.1fr .8fr;gap:6px}.trio .b{padding-inline:6px}
-.b[aria-pressed=true].shown{background:var(--green);color:#fff}.b[aria-pressed=true].muted{background:var(--red);color:#fff}
+.trio{display:grid;grid-template-columns:1.25fr 1.1fr .8fr;gap:7px}.trio .b{padding-inline:6px}.trio .b svg{width:20px;height:20px}
+.b[aria-pressed=true].shown{background:var(--green)}.b[aria-pressed=true].muted{background:var(--red)}
 
-.scenes{display:grid;gap:7px}.scenes .b{overflow-wrap:anywhere}.scenes [aria-current]{background:var(--green);color:#fff}
+.scenes{display:grid;gap:8px}.scenes .b{overflow-wrap:anywhere}.scenes [aria-current]{background:var(--green);color:#fff}
 .look{position:relative;aspect-ratio:16/9;background:#000;border-radius:7px;overflow:hidden;display:grid;place-items:center;color:var(--dim);text-align:center}
 .look img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .plot{position:relative;height:250px;touch-action:pan-y}.plot svg{display:block;width:100%;height:100%}
 .plot text{font:13px system-ui,sans-serif;fill:var(--dim)}.plot .g{stroke:var(--line)}
-.plot .l{fill:none;stroke:#8aa0ff;stroke-width:2;stroke-linejoin:round}.plot .w{fill:#8aa0ff;opacity:.12}.plot .m{stroke:var(--amber);stroke-width:2;stroke-dasharray:6 4}.plot .x{stroke:var(--ink)}
+.plot .l{fill:none;stroke:var(--plot);stroke-width:3;stroke-linejoin:round}.plot .w{fill:var(--plot);opacity:.16}.plot .m{stroke:var(--warn);stroke-width:2;stroke-dasharray:6 4}.plot .x{stroke:var(--ink)}
 .tip{position:absolute;top:6px;pointer-events:none;background:#000;color:#fff;border-radius:5px;padding:4px 8px;font-size:14px;white-space:nowrap}
 
-footer{position:sticky;bottom:0;z-index:4;margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:#0f1115;border-top:1px solid var(--line);padding:9px 14px max(9px,env(safe-area-inset-bottom))}
-footer .tag{font-size:14px;padding:7px 10px;font-variant-numeric:tabular-nums}
+footer{position:sticky;bottom:0;z-index:4;margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:var(--bar);padding:9px 14px max(9px,env(safe-area-inset-bottom))}
+footer .tag{font-size:15px;padding:8px 14px;font-variant-numeric:tabular-nums}
 
 label,.lab{font-weight:600;display:block;margin-bottom:5px}
-input[type=text],input[type=password],input[type=number],select{width:100%;min-height:44px;font:16px/1.2 inherit;font-family:inherit;color:var(--ink);background:#12141a;border:1px solid #4a5160;border-radius:7px;padding:6px 11px}
-input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:#6482f5;flex:none}
+input[type=text],input[type=password],input[type=number],select{width:100%;min-height:44px;font:16px/1.2 inherit;font-family:inherit;color:var(--ink);background:var(--field);border:1px solid var(--edge);border-radius:8px;padding:6px 11px}
+input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--tick);flex:none}
 .check{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:400;margin:0;cursor:pointer}.check small{color:var(--dim);display:block;font-size:14px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.grow{flex:1 1 170px}
-.bad{background:#46191b;color:#ffd9d6;border-radius:7px;padding:10px 12px}
+.bad{background:#5a1826;color:#ffe3e0;border-radius:8px;padding:10px 12px}
 .item{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.item+.item{border-top:1px solid var(--line);padding-top:12px}.item h3{font-size:16px;flex:1 1 150px;overflow:hidden;text-overflow:ellipsis}
 code{font:14px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
 .cmds{display:grid;grid-template-columns:auto 1fr;gap:5px 14px}.cmds dt{font:14px/1.5 ui-monospace,Consolas,monospace}.cmds dd{color:var(--dim)}
 
 .door{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px}.door .card{width:min(100%,400px)}.door h1{font-size:24px}.door .in{padding:24px;gap:16px}
-dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:0;width:min(94vw,430px);max-height:92dvh}dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog{border:2px solid var(--btn);border-radius:14px;background:var(--card);color:var(--ink);padding:0;width:min(94vw,430px);max-height:92dvh}dialog::backdrop{background:rgba(0,0,0,.65)}
 dialog header{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 18px;border-bottom:1px solid var(--line)}dialog h2{font-size:18px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#12141a;border-radius:9px;padding:4px}.seg .b{background:none;padding-inline:4px}.seg [aria-pressed=true]{background:var(--btn)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--field);border-radius:10px;padding:4px}.seg .b{background:none;color:var(--ink);padding-inline:4px;font-size:16px;min-height:44px}.seg [aria-pressed=true]{background:var(--btn);color:#fff}
 .qr{background:#fff;border-radius:10px;padding:14px;width:min(100%,290px);margin:0 auto}.qr svg{display:block;width:100%;height:auto}
-.toast{position:fixed;z-index:30;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#f3f5f9;color:#14161b;padding:12px 16px;border-radius:9px;width:max-content;max-width:min(92vw,560px);text-align:center;font-weight:600}
+.toast{position:fixed;z-index:30;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:9px;width:max-content;max-width:min(92vw,560px);text-align:center;font-weight:600}
 
+@media(min-width:1021px){.look{aspect-ratio:auto;height:clamp(250px,34vh,480px)}.plot{height:clamp(250px,34vh,480px)}}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:10px 12px}.stat dd{font-size:19px}.stat small{font-size:14px}}
 @media(max-width:1020px){main{grid-template-columns:minmax(0,1fr)}.card,#p-look,#p-rate,.half{grid-column:1/-1}}
-@media(max-width:620px){main{padding:10px;gap:10px}nav{gap:0;padding-inline:8px}nav h1,nav .to{display:none}nav button{padding:0 11px}nav #power{margin-left:auto}nav #power span,nav #out span{display:none}.in{padding:12px}.card>header{padding-left:12px}.plot{height:210px}}
+@media(max-width:620px){main{padding:10px;gap:10px}nav{gap:0;padding-inline:8px}nav h1,nav .to{display:none}nav button{font-size:16px}#pbtn .b{min-height:56px}nav button{padding:0 11px}nav #power{margin-left:auto}nav #power span,nav #out span{display:none}.in{padding:12px}.card>header{padding-left:12px}.plot{height:210px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="door" id="door">
   <form class="card" id="login"><div class="in">
-    <h1>Toolkit</h1>
+    <h1 style="display:flex;align-items:center;gap:12px"><img src="logo.png" alt="" width="52" height="52">Toolkit</h1>
     <p class="note">Mods, open the link you were sent instead.</p>
     <div id="addrbox"><label for="addr">PC address</label><input type="text" id="addr" inputmode="url" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="your-pc.tail1234.ts.net" aria-describedby="addrhelp" required><p class="note" id="addrhelp" style="margin-top:6px">It's in the toolkit window on your PC. You only type it once on each device.</p></div>
     <div><label for="user">Username</label><input type="text" id="user" autocapitalize="none" autocomplete="username" autocorrect="off" spellcheck="false" maxlength="30" required></div>
@@ -108,14 +118,14 @@ dialog header{display:flex;align-items:center;justify-content:space-between;padd
     <label class="check"><input type="checkbox" id="keep">Stay logged in on this device</label>
     <p class="bad" id="why" role="alert" hidden></p>
     <button class="b go wide" id="enter">Connect</button>
-    <p class="note"><button type="button" id="otherpc" hidden style="background:none;border:0;padding:0;min-height:32px;font:inherit;color:#a9b9ff;text-decoration:underline;cursor:pointer">Use a different PC address</button></p>
+    <p class="note"><button type="button" id="otherpc" hidden style="background:none;border:0;padding:0;min-height:32px;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Use a different PC address</button></p>
     <p class="note">Here for the stream? <a href="https://dragsterjack.com/">Go to the home page</a></p>
   </div></form>
 </div>
 
 <div id="app" hidden>
   <nav aria-label="Toolkit">
-    <h1>Toolkit</h1>
+    <h1><img src="logo.png" alt="" width="40" height="40">Dragsterjack</h1>
     <button id="t-dash" aria-current="page">Dashboard</button><button id="t-ing">Ingests</button><button id="t-set">Settings</button>
     <span class="to" id="dest"></span>
     <button id="power" hidden></button>
@@ -126,6 +136,7 @@ dialog header{display:flex;align-items:center;justify-content:space-between;padd
   <p class="strip" id="askstrip" hidden>One step left so nobody else needs Tailscale: <a id="asklink" target="_blank" rel="noopener" style="color:inherit">turn on Funnel</a></p>
 
   <main id="dash">
+    <dl class="stats" aria-label="Status"><div class="stat" id="s-live"><dt>Stream</dt><dd></dd><small></small></div><div class="stat" id="s-out"><dt>Going out</dt><dd></dd><small></small></div><div class="stat" id="s-in"><dt>On screen</dt><dd></dd><small></small></div><div class="stat" id="s-health"><dt>Connection</dt><dd></dd><small></small></div></dl>
     <section class="card" id="p-live"><header><h2>Stream</h2></header><div class="in">
       <div class="live"><h3><span id="livehead">Your stream</span> <span class="tag idle" id="ptag"></span></h3><p class="nums" id="pnums" hidden></p>
         <button class="b go wide" id="on" hidden>Turn on manager OBS</button>
@@ -134,7 +145,7 @@ dialog header{display:flex;align-items:center;justify-content:space-between;padd
       <div class="live"><h3>Desktop OBS <span class="tag idle" id="dtag"></span></h3><p class="note" id="dnote"></p>
         <button class="b go wide" id="droute" hidden>Send desktop to the manager</button></div>
     </div></section>
-    <section class="card" id="p-ing"><header><h2>Ingests</h2><small id="ingsum"></small></header><div class="in" id="ings"></div></section>
+    <section class="card" id="p-ing"><header><h2>Ingests</h2><small id="ingsum"></small></header><div class="in" id="ings"></div><div class="in" id="moring" style="padding-top:0"><button class="b quiet" type="button" id="more"></button></div></section>
     <section class="card" id="p-scene"><header><h2>Scene</h2><span class="tag name" id="scenetag"></span></header><div class="in scenes" id="scenes"></div></section>
     <section class="card" id="p-look"><header><h2>Monitor</h2><small>What viewers see, no sound</small></header><div class="in"><div class="look"><p id="looknote"></p><img id="shot" alt="What the manager OBS is showing" hidden></div></div></section>
     <section class="card" id="p-rate"><header><h2>Ingest bitrate</h2><small id="ratenote"></small></header><div class="in"><div class="plot" id="plot" role="img" tabindex="0"></div></div></section>
@@ -214,12 +225,17 @@ dialog header{display:flex;align-items:center;justify-content:space-between;padd
       <dl class="cmds"><dt>!brb</dt><dd>Play clips</dd><dt>!back</dt><dd>Back to the last ingest</dd><dt>!cam 2</dt><dd>Show ingest 2</dd><dt>!cam desktop</dt><dd>Show your desktop</dd><dt>!mute, !unmute</dt><dd>Its sound</dd><dt>!fix</dt><dd>Reload a frozen ingest</dd></dl>
       <button class="b go">Save</button></div></form>
 
+    <section class="card half"><header><h2>Look</h2><small>Only changes this device</small></header><div class="in">
+      <div class="seg" role="group" aria-label="Colours"><button class="b" type="button" data-look-pick="plain">Dark</button><button class="b" type="button" data-look-pick="navy">Navy</button><button class="b" type="button" data-look-pick="sun">Sunlight</button></div>
+      <p class="note">Sunlight is for reading your phone outside.</p>
+      <div class="row"><button class="b" type="button" id="arrange">Move the dashboard cards</button><button class="b" type="button" id="unarrange">Put them back</button></div></div></section>
+
     <section class="card half"><header><h2>This device</h2></header><div class="in">
       <label class="check"><input type="checkbox" id="beep">Beep and buzz when the signal drops</label>
       <div class="row"><button class="b" id="trybeep">Test the beep</button></div></div></section>
   </main>
 
-  <footer><span class="tag" id="f-live"></span><span class="tag" id="f-ing"></span></footer>
+  <footer><button class="b go" type="button" id="donemove" hidden style="min-height:44px">Done moving</button><span class="tag" id="f-live"></span><span class="tag" id="f-ing"></span></footer>
 </div>
 
 <dialog id="modbox" aria-labelledby="modboxname"><header><h2 id="modboxname"></h2><button class="mini" id="modshut" aria-label="Close" style="margin:0;width:44px;height:44px"></button></header><div class="in">
@@ -240,7 +256,7 @@ const $=i=>document.getElementById(i);
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 const kb=n=>Math.round(n).toLocaleString('en-US');
 const store={get(k){try{return localStorage.getItem('tk-'+k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem('tk-'+k):localStorage.setItem('tk-'+k,v)}catch{}}};
-const ART={cam:'M3 7h11v10H3zM14 11l7-4v10l-7-4z',stop:'M6 6h12v12H6z',mic:'M9 4h6v8a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3',mute:'M9 4h6v8a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3M4 3l16 18',fix:'M20 7a5 5 0 0 1-7 6l-6 7-3-3 7-6a5 5 0 0 1 6-7l-3 3 3 3z',ok:'M4 12l6 6L20 6',up:'M5 15l7-7 7 7',pen:'M4 20l1-5L16 4l4 4L9 19z',qr:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM20 14v6h-6v-2',x:'M6 6l12 12M18 6L6 18',power:'M12 3v9M7 6a8 8 0 1 0 10 0',exit:'M10 4H5v16h5M15 8l4 4-4 4M19 12H9',film:'M4 5h16v14H4zM10 9l5 3-5 3z',clock:'M12 3a9 9 0 1 0 .1 0M12 7v5l3 3',low:'M5 19v-4M12 19v-9M19 19V5M3 4l18 17',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 .1 0',box:'M4 5h16v14H4z'};
+const ART={back:'M15 5l-7 7 7 7',fwd:'M9 5l7 7-7 7',cam:'M3 7h11v10H3zM14 11l7-4v10l-7-4z',stop:'M6 6h12v12H6z',mic:'M9 4h6v8a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3',mute:'M9 4h6v8a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3M4 3l16 18',fix:'M20 7a5 5 0 0 1-7 6l-6 7-3-3 7-6a5 5 0 0 1 6-7l-3 3 3 3z',ok:'M4 12l6 6L20 6',up:'M5 15l7-7 7 7',pen:'M4 20l1-5L16 4l4 4L9 19z',qr:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM20 14v6h-6v-2',x:'M6 6l12 12M18 6L6 18',power:'M12 3v9M7 6a8 8 0 1 0 10 0',exit:'M10 4H5v16h5M15 8l4 4-4 4M19 12H9',film:'M4 5h16v14H4zM10 9l5 3-5 3z',clock:'M12 3a9 9 0 1 0 .1 0M12 7v5l3 3',low:'M5 19v-4M12 19v-9M19 19V5M3 4l18 17',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 .1 0',box:'M4 5h16v14H4z'};
 const icon=k=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','i');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',ART[k]);s.append(p);return s};
 let toastT;const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;($('qr').open?$('qr'):$('modbox').open?$('modbox'):document.body).append(t);clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,4500)};
 
@@ -267,7 +283,7 @@ function connect(){
     clearTimeout(slow);if(ws!==s)return;ws=null;for(const a of asks.values())a.no(Error('Lost the connection before your PC answered'));asks.clear();
     if(over)return;
     if(!inside)return doorSays(opened?'Your PC answered, then hung up. Restart the toolkit on your PC and try again.':"Couldn't reach the PC. Check that it's awake and the toolkit window is open. If the web address isn't public yet, this device needs Tailscale on too.");
-    $('lost').textContent='Lost your PC. Trying again. Your stream keeps going while the PC is on.';$('lost').hidden=false;
+    $('lost').textContent='Lost your PC. Trying again. Your stream keeps going while the PC is on.';$('lost').hidden=false;if(S)draw();
     again=setTimeout(connect,Math.min(5000,700*2**tries++));
   };
 }
@@ -311,6 +327,34 @@ let looking=null;
 function lookNow(force){const on=inside&&tab==='dash'&&!document.hidden&&!$('p-look').classList.contains('shut');if((on!==looking||force)&&ws?.readyState===1){looking=on;ws.send(JSON.stringify({t:'look',on}))}}
 document.addEventListener('visibilitychange',()=>{lookNow();if(!document.hidden&&inside&&!ws){clearTimeout(again);tries=0;connect()}});
 
+/* ---------- look, and moving cards around ---------- */
+const look=k=>{k==='plain'?delete document.documentElement.dataset.look:document.documentElement.dataset.look=k;store.set('look',k==='plain'?null:k);document.querySelectorAll('[data-look-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lookPick===k));document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bar').trim();if(S&&tab==='dash')plot()};
+document.querySelectorAll('[data-look-pick]').forEach(b=>b.onclick=()=>look(b.dataset.lookPick));
+const CARDS=['p-live','p-ing','p-scene','p-look','p-rate'];let order=(store.get('order')||'').split(',').filter(x=>CARDS.includes(x));if(new Set(order).size!==CARDS.length)order=[...CARDS];
+const lay=()=>{for(const id of order)$('dash').append($(id));store.set('order',order.join()===CARDS.join()?null:order.join())};
+for(const id of CARDS){const h=$(id).querySelector('header'),n=h.querySelector('h2').textContent,mk=(d,label,path)=>{const b=el('button',{className:'mini',type:'button',ariaLabel:`Move ${n} ${label}`},icon(path));b.onclick=()=>{const i=order.indexOf(id),j=i+d;if(j<0||j>=order.length)return;[order[i],order[j]]=[order[j],order[i]];lay();b.focus();if(S)plot()};return b};
+  h.querySelector('.fold').before(el('div',{className:'move'},mk(-1,'earlier','back'),mk(1,'later','fwd')))}
+const moving=on=>{$('dash').classList.toggle('moving',on);$('donemove').hidden=!on};
+$('arrange').onclick=()=>{show('dash');moving(true)};$('unarrange').onclick=()=>{order=[...CARDS];lay();toast('Cards are back in their usual order')};$('donemove').onclick=()=>moving(false);lay();
+
+/* ---------- connection health ---------- */
+let past=[];
+// Looks at the last 10 seconds, so one bad moment an hour ago doesn't still show as a problem now.
+function health(L,air,lv){
+  if(!ws)return['bad','No link','This page lost your PC'];
+  if(L.on){past.push([L.dropped,L.frames]);if(past.length>11)past.shift();if(past.length>1&&L.frames<past.at(-2)[1])past=[[L.dropped,L.frames]]}else past=[];
+  const a=past[0],b=past.at(-1),lost=past.length>2&&b[1]>a[1]?(b[0]-a[0])/(b[1]-a[1])*100:0;
+  if(L.on&&L.retrying)return['bad','Reconnecting','Your PC lost Twitch and is trying again'];
+  if(lost>=5)return['bad','Poor',`Your PC is dropping ${lost.toFixed(0)}% of the video`];
+  if(L.on&&lv==='off')return['bad','Signal gone',`${air.name} stopped sending`];
+  if(lost>=1)return['mid','Unsteady',`Your PC is dropping ${lost.toFixed(1)}% of the video`];
+  if(lv==='mid')return['mid','Weak signal',`${air.name} is under ${kb(S.set.lowKbps)} kbps`];
+  const h=S.hist.slice(-15),avg=h.reduce((x,y)=>x+y,0)/h.length;if(lv==='ok'&&h.every(Boolean)&&Math.min(...h)<avg*.55)return['mid','Unsteady',`${air.name} keeps dipping`];
+  if(lv==='off')return['','Waiting','Nothing is sending yet'];
+  return['ok','Good',L.on?'Nothing dropped in the last 10 seconds':'Ready to go live'];
+}
+function stat(id,cls,big,small){const e=$(id);e.className='stat '+cls;e.children[1].textContent=big;e.children[1].title=big;e.children[2].textContent=small}
+
 /* ---------- stream buttons ---------- */
 const sig={};const changed=(k,v)=>{const s=JSON.stringify(v);if(sig[k]===s)return false;sig[k]=s;return true};
 const clock=ms=>{const s=Math.floor(ms/1000),p=n=>String(n).padStart(2,'0');return `${Math.floor(s/3600)}:${p(Math.floor(s/60)%60)}:${p(s%60)}`};
@@ -332,6 +376,9 @@ const places=()=>[S.dest,...S.extras.names].filter(Boolean);
 const deskWords=d=>!d.up?(d.problem==='off'?'Turn on Tools > WebSocket Server Settings > Enable WebSocket server in your desktop OBS.':d.problem==='password'?"Your desktop OBS didn't accept the password.":'Not open.')
   :!d.routed?(d.on?'Live on its own, without the manager.':'Set to go live on its own, without the manager.')
   :d.on?'Sending to the Desktop ingest.':d.follow?'Press Start Streaming there and the stream goes live with it.':'Press Start Streaming there to send it to the Desktop ingest.';
+let allIn=store.get('all')==='1';
+const inUse=()=>{const big=S.ingests.length>4;return allIn||!big?S.ingests:S.ingests.filter((p,i)=>i<3||p.online||p.id===S.air.on||p.scene===S.scene)};
+$('more').onclick=()=>{allIn=!allIn;store.set('all',allIn?'1':null);if(S)draw()};
 function draw(){
   const ph=S.phone,d=S.desktop,on=ph.up,L=ph.live,air=S.ingests.find(p=>p.id===S.air.on)||S.ingests[0],lv=level(air);
   if(lastAir===air.id&&lastLevel==='ok'&&lv!=='ok'&&$('beep').checked)beep();lastLevel=lv;lastAir=air.id;
@@ -347,6 +394,10 @@ function draw(){
   if(tab==='ing')return drawIngests();
   if(tab==='set')return drawSettings();
 
+  stat('s-live',L.on?(L.retrying?'mid':'ok'):'',L.on?(L.retrying?'Reconnecting':'Live'):'Offline',L.on?clock(L.ms):on?'Ready':'Manager OBS is off');
+  stat('s-out',L.on?(L.kbps?'ok':'bad'):'',L.on?`${kb(L.kbps)} kbps`:'0 kbps',places().length?'To '+list(places()):'No stream key yet');
+  stat('s-in',lv==='off'?(L.on?'bad':''):lv,!on?'Nothing':S.scene||'Nothing',lv==='off'?(S.scene===air.scene?'Offline':`${air.name} offline`):`${S.scene===air.scene?'':air.name+', '}${kb(air.kbps)} kbps`);
+  stat('s-health',...health(L,air,lv));
   const t=$('ptag');t.className='tag '+(L.on?(L.retrying?'mid':'ok'):'idle');t.textContent=!on?'Manager OBS off':L.on?(L.retrying?'Reconnecting':'Live'):'Offline';
   $('pstart').disabled=L.on||!!S.task;$('pstop').disabled=!L.on;if(!L.on&&sure)calm();
   $('pnums').hidden=!L.on;if(L.on)$('pnums').replaceChildren(el('b',{textContent:clock(L.ms)}),el('span',{textContent:`${kb(L.kbps)} kbps`}),el('span',{textContent:`${L.frames?(L.dropped/L.frames*100).toFixed(1):0}% dropped`}));
@@ -356,14 +407,16 @@ function draw(){
   $('dnote').textContent=deskWords(d);$('droute').hidden=!d.up||d.routed||!boss;$('droute').disabled=d.on||!!S.task;
 
   $('ingsum').textContent=S.receiver?`${S.ingests.filter(p=>p.online).length} of ${S.ingests.length} connected`:'Starting';
-  if(changed('ings',S.ingests.map(p=>[p.id,p.name,on,boss])))$('ings').replaceChildren(...S.ingests.map(p=>ingestRow(p,on)));
+  const use=inUse(),off=S.ingests.length-use.length;$('moring').hidden=S.ingests.length<=4||(allIn?false:!off);$('more').textContent=allIn?'Show fewer':`${off} more ingest${off===1?'':'s'}`;
+  if(changed('ings',use.map(p=>[p.id,p.name,on,boss])))$('ings').replaceChildren(...use.map(p=>ingestRow(p,on)));
   for(const p of S.ingests){const r=$('in-'+p.id);if(!r)continue;const v=level(p),t=r.querySelector('.tag');t.className='tag '+(v==='off'?'idle':v);t.textContent=v==='off'?'Offline':`${kb(p.kbps)} kbps`;
     const[s,m]=r.querySelectorAll('.trio .b'),shown=on&&S.scene===p.scene;s.setAttribute('aria-pressed',shown);s.lastChild.textContent=shown?'On screen':'Show';
     if(m.dataset.m!==String(p.muted)){m.dataset.m=p.muted;m.replaceChildren(icon(p.muted?'mute':'mic'),el('span',{textContent:p.muted?'Muted':'Mute'}))}m.setAttribute('aria-pressed',p.muted)}
 
   $('scenetag').hidden=!on;$('scenetag').textContent=S.scene;
   const K={ingest:'cam',low:'low',brb:'film',soon:'clock',other:'box'};
-  if(changed('scenes',[S.scenes,S.scene,on]))$('scenes').replaceChildren(...(on?S.scenes.map(s=>{const cur=s.name===S.scene,b=el('button',{className:'b',type:'button'},icon(cur?'ok':K[s.kind]),el('span',{textContent:s.name}));if(cur)b.setAttribute('aria-current','true');b.onclick=()=>press(b,'scene',{name:s.name});return b}):[el('p',{className:'note',textContent:'Turn on the manager OBS to see your scenes.'})]));
+  const gone=new Set(S.ingests.filter(p=>!use.includes(p)).map(p=>p.scene)),list2=S.scenes.filter(x=>!gone.has(x.name));
+  if(changed('scenes',[list2,S.scene,on]))$('scenes').replaceChildren(...(on?list2.map(s=>{const cur=s.name===S.scene,b=el('button',{className:'b',type:'button'},icon(cur?'ok':K[s.kind]),el('span',{textContent:s.name}));if(cur)b.setAttribute('aria-current','true');b.onclick=()=>press(b,'scene',{name:s.name});return b}):[el('p',{className:'note',textContent:'Turn on the manager OBS to see your scenes.'})]));
   $('looknote').textContent=on?'Waiting for a picture':'Manager OBS is off';if(!on)$('shot').hidden=true;
   plot();
 }
@@ -382,8 +435,8 @@ function plot(){
   const nw=h.at(-1),r=8,t=12,b=24,peak=Math.max(low*1.6,1000,...h)*1.1,raw=peak/4,mag=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].find(k=>k*mag>=raw)*mag,top=st*Math.ceil(peak/st),l=left=12+8*kb(top).length;
   const x=i=>l+(W-l-r)*i/(h.length-1),y=v=>t+(H-t-b)*(1-v/top),pts=h.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
   let g='';for(let v=0;v<=top+1;v+=st)g+=`<line class="g" x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end">${kb(v)}</text>`;
-  g+=`<text x="${l}" y="${H-5}">60 sec ago</text><text x="${W-r}" y="${H-5}" text-anchor="end">now</text><polygon class="w" points="${l},${y(0)} ${pts} ${W-r},${y(0)}"/>${low?`<line class="m" x1="${l}" x2="${W-r}" y1="${y(low)}" y2="${y(low)}"/><text x="${l+6}" y="${y(low)-6}" style="paint-order:stroke;stroke:#1d2027;stroke-width:4px">low under ${kb(low)}</text>`:''}<polyline class="l" points="${pts}"/>`;
-  if(at!=null)g+=`<line class="x" x1="${x(at)}" x2="${x(at)}" y1="${t}" y2="${H-b}"/><circle cx="${x(at)}" cy="${y(h[at])}" r="4" fill="#8aa0ff" stroke="#1d2027" stroke-width="2"/>`;
+  g+=`<text x="${l}" y="${H-5}">60 sec ago</text><text x="${W-r}" y="${H-5}" text-anchor="end">now</text><polygon class="w" points="${l},${y(0)} ${pts} ${W-r},${y(0)}"/>${low?`<line class="m" x1="${l}" x2="${W-r}" y1="${y(low)}" y2="${y(low)}"/><text x="${l+6}" y="${y(low)-6}" style="paint-order:stroke;stroke:var(--card);stroke-width:4px">low under ${kb(low)}</text>`:''}<polyline class="l" points="${pts}"/>`;
+  if(at!=null)g+=`<line class="x" x1="${x(at)}" x2="${x(at)}" y1="${t}" y2="${H-b}"/><circle cx="${x(at)}" cy="${y(h[at])}" r="4" style="fill:var(--plot);stroke:var(--card)" stroke-width="2"/>`;
   box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`;
   if(at!=null){const tip=el('div',{className:'tip',textContent:`${kb(h[at])} kbps, ${at===h.length-1?'now':h.length-1-at+' sec ago'}`});box.append(tip);tip.style.left=Math.max(4,Math.min(W-tip.offsetWidth-4,x(at)-tip.offsetWidth/2))+'px'}
   $('ratenote').textContent=`${p.name}, past 60 seconds`;
@@ -479,6 +532,7 @@ $('videoform').onsubmit=e=>{e.preventDefault();press(e.submitter,'video',{size:$
 $('chatform').onsubmit=e=>{e.preventDefault();press(e.submitter,'chat',{enabled:$('c-on').checked,channel:$('c-name').value},'Saved')};
 
 /* ---------- open ---------- */
+look(['navy','sun'].includes(store.get('look'))?store.get('look'):'plain');
 joined();addEventListener('hashchange',()=>{if(joined())location.reload()});
 const local=!/(^|\.)dragsterjack\.com$/.test(location.hostname);
 $('addr').value=store.get('addr')||(local&&!P&&location.host?location.host:'');$('user').value=store.get('user')||'';
