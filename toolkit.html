@@ -9,6 +9,12 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0a0c0f">
 <link rel="icon" type="image/png" href="logo.png">
+<link rel="manifest" href="assets/toolkit.webmanifest">
+<link rel="apple-touch-icon" href="assets/toolkit-180.png">
+<meta name="apple-mobile-web-app-title" content="Toolkit">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
 :root{color-scheme:dark;--bg:#0e1013;--bar:#0a0c0f;--card:#191c21;--head:#22262d;--up:#2f353e;--line:#343a45;--field:#0f1115;--edge:#5b6472;--ink:#f1f3f5;--dim:#b3bac5;--btn:#0d7a83;--btnh:#11919b;--quiet:#323844;--quieth:#3f4756;--off:#8d95a3;--blue:#0d7a83;--green:#1b8047;--greenh:#219755;--red:#c93440;--redh:#dd4551;--amber:#ffc94d;--amberh:#ffd77a;--onamber:#241700;--link:#6fd6de;--plot:#4fd0da;--tick:#2ab3be;--drop:#07080a;--warn:#ffc94d;--brb:#6a4bc0;--soon:#3a5f9e;--end:#9a4a63}
 [data-look=navy]{--bg:#0f0d2b;--bar:#07053a;--card:#201d4a;--head:#2b2762;--up:#37327c;--line:#3f3a86;--field:#141133;--edge:#6a65b8;--ink:#fff8e6;--dim:#c3bfdf;--btn:#5a55dc;--btnh:#6d68ee;--quiet:#3a3580;--quieth:#474198;--off:#9a95c4;--blue:#5a55dc;--link:#b9b6ff;--plot:#a5a2ff;--tick:#8b87ff;--drop:#080621}
@@ -117,13 +123,13 @@ dialog header{display:flex;align-items:center;justify-content:space-between;padd
   <form class="card" id="login"><div class="in">
     <h1 style="display:flex;align-items:center;gap:12px"><img src="logo.png" alt="" width="52" height="52">Toolkit</h1>
     <p class="note">Mods, open the link you were sent instead.</p>
-    <div id="addrbox"><label for="addr">PC address</label><input type="text" id="addr" inputmode="url" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="your-pc.tail1234.ts.net" aria-describedby="addrhelp" required><p class="note" id="addrhelp" style="margin-top:6px">It's in the toolkit window on your PC. You only type it once on each device.</p></div>
+    <div id="addrbox" hidden><label for="addr">PC address</label><input type="text" id="addr" inputmode="url" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="your-pc.tail1234.ts.net" aria-describedby="addrhelp"><p class="note" id="addrhelp" style="margin-top:6px">It's in the toolkit window on your PC.</p></div>
     <div><label for="user">Username</label><input type="text" id="user" autocapitalize="none" autocomplete="username" autocorrect="off" spellcheck="false" maxlength="30" required></div>
     <div><label for="pass">Password</label><input type="password" id="pass" autocomplete="current-password" autocapitalize="none" required></div>
-    <label class="check"><input type="checkbox" id="keep">Stay logged in on this device</label>
+    <label class="check"><input type="checkbox" id="keep" checked>Stay logged in on this device</label>
     <p class="bad" id="why" role="alert" hidden></p>
-    <button class="b go wide" id="enter">Connect</button>
-    <p class="note"><button type="button" id="otherpc" hidden style="background:none;border:0;padding:0;min-height:32px;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">Use a different PC address</button></p>
+    <button class="b go wide" id="enter">Log in</button>
+    <p class="note"><button type="button" id="otherpc" hidden style="background:none;border:0;padding:0;min-height:32px;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer">My PC has a new address</button></p>
     <p class="note">Here for the stream? <a href="https://dragsterjack.com/">Go to the home page</a></p>
   </div></form>
 </div>
@@ -174,8 +180,7 @@ dialog header{display:flex;align-items:center;justify-content:space-between;padd
         <div><label for="l-again">Type it again</label><input type="password" id="l-again" autocomplete="new-password" autocapitalize="none" maxlength="200" required></div></div>
       <p class="note">At least 10 characters, and not one you use anywhere else. Saving it logs out your other devices.</p>
       <button class="b go">Save login</button>
-      <p class="note">On a new device, open this link first. It fills in your PC address, so you only need your username and password.</p>
-      <button class="b" type="button" id="devlink">Copy link for another device</button></div></form>
+      <p class="note">On any device, go to dragsterjack.com/toolkit and log in with these.</p></div></form>
 
     <section class="card half"><header><h2>Web address</h2><small id="sharesum"></small></header><div class="in">
       <p id="sharenote"></p>
@@ -286,7 +291,8 @@ function connect(){
   s.onclose=()=>{
     clearTimeout(slow);if(ws!==s)return;ws=null;for(const a of asks.values())a.no(Error('Lost the connection before your PC answered'));asks.clear();
     if(over)return;
-    if(!inside)return doorSays(opened?'Your PC answered, then hung up. Restart the toolkit on your PC and try again.':"Couldn't reach the PC. Check that it's awake and the toolkit window is open. If the web address isn't public yet, this device needs Tailscale on too.");
+    if(!inside&&!opened&&!local&&creds.addr!==HOME){creds.addr=$('addr').value=HOME;return connect()}          // An old address saved on this device: use the current one.
+    if(!inside)return doorSays(opened?'Your PC answered, then hung up. Restart the toolkit on your PC and try again.':"Couldn't reach your PC. Check that it's on, online, and the Toolkit window is open.",true);
     $('lost').textContent='Lost your PC. Trying again. Your stream keeps going while the PC is on.';$('lost').hidden=false;if(S)draw();
     again=setTimeout(connect,Math.min(5000,700*2**tries++));
   };
@@ -301,15 +307,15 @@ async function press(btn,cmd,args,said){
   try{const r=await ask(cmd,args);if(r.note||said)toast(r.note||said);return r}catch(e){toast(e.message)}finally{btn?.classList.remove('busy');if(btn)btn.inert=false}
 }
 const joined=()=>{const h=new URLSearchParams(location.hash.slice(1)),a=h.get('join'),k=h.get('key'),at=h.get('at');if(at){history.replaceState(null,'',location.pathname);store.set('addr',at);return true}if(!a||!k)return false;store.set('user',null);history.replaceState(null,'',location.pathname);store.set('addr',a);store.set('pass',k);return true};
-function doorSays(m){$('why').textContent=m;$('why').hidden=false;$('enter').disabled=false;$('enter').textContent='Connect'}
+function doorSays(m,lost){$('otherpc').hidden=!lost||!$('addrbox').hidden;$('why').textContent=m;$('why').hidden=false;$('enter').disabled=false;$('enter').textContent='Log in'}
 function enter(){
-  if(!inside){inside=true;$('door').hidden=true;$('app').hidden=false;$('enter').disabled=false;$('enter').textContent='Connect';store.set('addr',creds.addr);store.set('pass',creds.keep?creds.pass:null);store.set('user',creds.user||null);show('dash')}
+  if(!inside){inside=true;$('door').hidden=true;$('app').hidden=false;$('enter').disabled=false;$('enter').textContent='Log in';store.set('addr',creds.addr);store.set('pass',creds.keep?creds.pass:null);store.set('user',creds.user||null);show('dash')}
   $('lost').hidden=true;heard=Date.now();lookNow(true);
 }
 function leave(){inside=false;S=null;for(const k in sig)delete sig[k];$('app').hidden=true;$('door').hidden=false;$('shot').hidden=true;$('shot').removeAttribute('src');if($('qr').open)$('qr').close();$('k-key').value=$('l-pass').value=$('l-again').value=''}
-$('login').onsubmit=e=>{e.preventDefault();wake();$('why').hidden=true;$('enter').disabled=true;$('enter').textContent='Connecting';creds={addr:$('addr').value,user:$('user').value.trim(),pass:$('pass').value,keep:$('keep').checked};connect()};
+$('login').onsubmit=e=>{e.preventDefault();wake();$('why').hidden=true;$('enter').disabled=true;$('enter').textContent='Logging in';creds={addr:$('addr').value,user:$('user').value.replace(/\s+/g,''),pass:$('pass').value,keep:$('keep').checked};connect()};
 $('out').append(icon('exit'),el('span',{textContent:'Log out'}));
-$('out').onclick=()=>{clearTimeout(again);const w=ws;ws=null;w?.close();store.set('pass',null);$('pass').value='';$('keep').checked=false;creds=null;leave();$('why').hidden=true};
+$('out').onclick=()=>{clearTimeout(again);const w=ws;ws=null;w?.close();store.set('pass',null);$('pass').value='';creds=null;leave();$('why').hidden=true};
 
 /* ---------- alert sound ---------- */
 let audio=null;const wake=()=>{try{audio??=new(window.AudioContext||window.webkitAudioContext)();audio.resume()}catch{}};
@@ -503,7 +509,7 @@ function fill(){
   const sz=`${s.video.width}x${s.video.height}`;if(![...$('v-size').options].some(o=>o.value===sz))$('v-size').append(el('option',{value:sz,textContent:sz.replace('x',' × ')}));$('v-size').value=sz;$('v-fps').value=s.video.fps;$('v-kbps').value=s.video.kbps;$('v-enc').value=s.video.encoder;$('c-on').checked=s.chat.enabled;$('c-name').value=s.chat.channel;$('ovlist').replaceChildren();$('ovsave').hidden=true;$('d-follow').checked=S.desktop.follow;if(S.login)$('l-user').value=S.login.user;$('l-pass').value=$('l-again').value='';$('d-over').checked=S.desktop.overlays;
 }
 function drawSettings(){
-  drawMods();const w=S.share;$('loginform').hidden=!S.login;if(S.login){$('loginsum').textContent=S.login.own?`Signed in as ${S.login.user}`:'Set your own password';$('devlink').hidden=!w.at}
+  drawMods();const w=S.share;$('loginform').hidden=!S.login;if(S.login){$('loginsum').textContent=S.login.own?`Signed in as ${S.login.user}`:'Set your own password'}
   $('sharesum').textContent=w.open?'Public':'Tailscale only';$('s-open').checked=w.want;
   $('sharenote').replaceChildren(...(!w.at?["There's no web address yet. Check that Tailscale is on, on your PC."]:w.open?[el('code',{textContent:w.at}),el('br'),'Only your PC needs Tailscale. ',w.video?'Phones can send video without it too.':"Phones still need it to send video, because Tailscale's other public ports are taken."]:w.ask?['One step left: ',el('a',{href:w.ask,target:'_blank',rel:'noopener',textContent:'turn on Funnel in Tailscale'}),'. It turns itself on here after that.']:[w.problem?`Couldn't make it public: ${w.problem}`:w.want?'Making it public. This can take a minute.':'Only your own devices with Tailscale can get in.']));
   const d=S.desktop,n=S.set.overlays.length;
@@ -519,7 +525,6 @@ function drawSettings(){
 $('deskroute').onclick=e=>press(e.currentTarget,'desk',{route:!S.desktop.routed});
 $('loginform').onsubmit=async e=>{e.preventDefault();const user=$('l-user').value.trim(),pass=$('l-pass').value;if(pass!==$('l-again').value)return toast("Those two passwords don't match");
   if(await press(e.submitter,'login',{user,password:pass})){Object.assign(creds,{user,pass});store.set('user',user);if(creds.keep)store.set('pass',pass);$('l-pass').value=$('l-again').value=''}};
-$('devlink').onclick=()=>copy(`${location.origin}${location.pathname}#at=${encodeURIComponent(S.share.at)}`);
 $('s-open').onchange=e=>press(e.target,'publicLink',{on:e.target.checked});
 $('d-follow').onchange=e=>press(e.target,'desk',{follow:e.target.checked});
 $('d-over').onchange=async e=>{if(!await press(e.target,'desk',{overlays:e.target.checked}))e.target.checked=!e.target.checked};
@@ -537,12 +542,14 @@ $('chatform').onsubmit=e=>{e.preventDefault();press(e.submitter,'chat',{enabled:
 /* ---------- open ---------- */
 look(['navy','sun'].includes(store.get('look'))?store.get('look'):'plain');
 joined();addEventListener('hashchange',()=>{if(joined())location.reload()});
+// Where the website finds the toolkit, so nobody has to type it. Change this if the PC or its Tailscale name changes.
+const HOME='dragsterjack.tailcf31ad.ts.net:8443';
 const local=!/(^|\.)dragsterjack\.com$/.test(location.hostname);
-$('addr').value=store.get('addr')||(local&&!P&&location.host?location.host:'');$('user').value=store.get('user')||'';
-const askAddr=on=>{$('addrbox').hidden=!on;$('otherpc').hidden=on};askAddr(!$('addr').value);$('otherpc').onclick=()=>{askAddr(true);$('addr').focus()};
+$('addr').value=store.get('addr')||(!local?HOME:!P&&location.host?location.host:'');$('user').value=store.get('user')||'';
+const askAddr=on=>{$('addrbox').hidden=!on;$('otherpc').hidden=true};askAddr(!$('addr').value);$('otherpc').onclick=()=>{askAddr(true);$('addr').focus()};
 const saved=store.get('pass');
 if(P){creds={addr:'preview.ts.net',pass:'x'};connect()}
-else if(saved&&$('addr').value){$('pass').value=saved;$('keep').checked=true;creds={addr:$('addr').value,user:$('user').value,pass:saved,keep:true};$('enter').disabled=true;$('enter').textContent='Connecting';connect()}
+else if(saved&&$('addr').value){$('pass').value=saved;$('keep').checked=true;creds={addr:$('addr').value,user:$('user').value,pass:saved,keep:true};$('enter').disabled=true;$('enter').textContent='Logging in';connect()}
 }
 </script>
 </body>
