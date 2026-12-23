@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0a0c0f">
 <link rel="icon" type="image/png" href="logo.png">
 <style>
-:root{color-scheme:dark;--bg:#0e1013;--bar:#0a0c0f;--card:#191c21;--head:#22262d;--up:#2f353e;--line:#343a45;--field:#0f1115;--edge:#5b6472;--ink:#f1f3f5;--dim:#b3bac5;--btn:#0d7a83;--btnh:#11919b;--quiet:#323844;--quieth:#3f4756;--off:#8d95a3;--blue:#0d7a83;--green:#1b8047;--greenh:#219755;--red:#c93440;--redh:#dd4551;--amber:#ffc94d;--amberh:#ffd77a;--onamber:#241700;--link:#6fd6de;--plot:#4fd0da;--tick:#2ab3be;--drop:#07080a;--warn:#ffc94d}
+:root{color-scheme:dark;--bg:#0e1013;--bar:#0a0c0f;--card:#191c21;--head:#22262d;--up:#2f353e;--line:#343a45;--field:#0f1115;--edge:#5b6472;--ink:#f1f3f5;--dim:#b3bac5;--btn:#0d7a83;--btnh:#11919b;--quiet:#323844;--quieth:#3f4756;--off:#8d95a3;--blue:#0d7a83;--green:#1b8047;--greenh:#219755;--red:#c93440;--redh:#dd4551;--amber:#ffc94d;--amberh:#ffd77a;--onamber:#241700;--link:#6fd6de;--plot:#4fd0da;--tick:#2ab3be;--drop:#07080a;--warn:#ffc94d;--brb:#6a4bc0;--soon:#3a5f9e}
 [data-look=navy]{--bg:#0f0d2b;--bar:#07053a;--card:#201d4a;--head:#2b2762;--up:#37327c;--line:#3f3a86;--field:#141133;--edge:#6a65b8;--ink:#fff8e6;--dim:#c3bfdf;--btn:#5a55dc;--btnh:#6d68ee;--quiet:#3a3580;--quieth:#474198;--off:#9a95c4;--blue:#5a55dc;--link:#b9b6ff;--plot:#a5a2ff;--tick:#8b87ff;--drop:#080621}
 [data-look=sun]{color-scheme:light;--bg:#fff;--bar:#fff;--card:#f3f5f7;--head:#e3e7ec;--up:#cfd6de;--line:#aeb7c2;--field:#fff;--edge:#4b5563;--ink:#07090c;--dim:#323a45;--btn:#075e66;--btnh:#084b52;--quiet:#3c4552;--quieth:#29303a;--off:#c8cfd8;--blue:#075e66;--green:#116234;--greenh:#0c4d28;--red:#a81f2b;--redh:#8a1621;--link:#075e66;--plot:#075e66;--tick:#075e66;--drop:#aeb7c2;--warn:#8a4b00}
 *{box-sizing:border-box;min-width:0}
@@ -34,15 +34,15 @@ nav #power{color:var(--warn)}
 .strip{padding:10px 16px;text-align:center;background:var(--amber);color:var(--onamber);font-weight:600}
 .strip.job{background:var(--blue);color:#fff}
 
-main{width:100%;max-width:1500px;margin:0 auto;padding:16px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
-.card{background:var(--card);border-radius:12px;grid-column:span 4;box-shadow:0 3px 0 var(--drop)}
-.card>header{display:flex;align-items:center;gap:10px;min-height:54px;padding:4px 6px 4px 18px;background:var(--head);border-radius:12px 12px 0 0}
-.card h2{font-size:20px;font-weight:700;white-space:nowrap;flex:none}
+main{width:100%;max-width:1500px;margin:0 auto;padding:10px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;align-items:start}
+.card{background:var(--card);border-radius:10px;grid-column:span 4;border:1px solid var(--line)}
+.card>header{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 2px 0 12px;background:var(--head);border-radius:9px 9px 0 0}
+.card h2{font-size:17px;font-weight:700;white-space:nowrap;flex:none}
 .card>header small{color:var(--dim);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fold{margin-left:auto;width:44px;height:44px;background:none;border:0;color:var(--dim);cursor:pointer;display:grid;place-items:center;flex:none}
-.shut .fold svg{transform:rotate(180deg)}.shut>header{border-radius:12px}.shut .in{display:none}
-.in{padding:16px 18px 18px;display:grid;gap:12px}
-#p-look{grid-column:span 7}#p-rate{grid-column:span 5}.half{grid-column:span 6}.full{grid-column:1/-1}
+.fold{margin-left:auto;width:44px;height:40px;background:none;border:0;color:var(--dim);cursor:pointer;display:grid;place-items:center;flex:none}
+.shut .fold svg{transform:rotate(180deg)}.shut>header{border-radius:9px}.shut .in{display:none}
+.in{padding:10px;display:grid;gap:8px}#sets .in,#ingpage .in,dialog .in{padding:14px;gap:12px}#ingpage .in .in{padding:0}
+#p-scene{grid-column:span 5}#p-live{grid-column:span 3}#p-look{grid-column:span 7}#p-rate{grid-column:span 5}.half{grid-column:span 6}.full{grid-column:1/-1}
 
 button.b,a.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:6px 18px;border:0;border-radius:9px;background:var(--btn);color:#fff;font:700 18px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-align:center}
 .b:hover{background:var(--btnh)}.b.quiet,.item .b,.row .b:not(.go){background:var(--quiet)}.b.quiet:hover,.item .b:hover,.row .b:not(.go):hover{background:var(--quieth)}.item .b.go{background:var(--btn)}.item .b,.row .b{font-size:16px;min-height:46px}
@@ -53,26 +53,29 @@ button.b,a.b{display:inline-flex;align-items:center;justify-content:center;gap:8
 .tag{font-size:14px;font-weight:700;line-height:1;padding:6px 9px;border-radius:6px;background:var(--red);color:#fff;white-space:nowrap}
 .tag.ok{background:var(--green)}.tag.mid{background:var(--amber);color:var(--onamber)}.tag.idle{background:var(--quiet);color:#fff}.tag.name{background:var(--green);overflow:hidden;text-overflow:ellipsis}
 
-.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;order:-1}
-.stat{background:var(--card);border-radius:12px;box-shadow:0 3px 0 var(--drop);padding:12px 16px;display:grid;gap:3px;align-content:start;border-left:6px solid var(--quiet)}
-.stat dt{color:var(--dim);font-size:15px}.stat dd{font-size:22px;font-weight:800;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}.stat small{color:var(--dim);font-size:15px;line-height:1.3}
-.stat.ok{border-color:var(--green)}.stat.mid{border-color:var(--amber)}.stat.bad{border-color:var(--red);background:var(--card);color:inherit;border-radius:12px;padding:12px 16px}
+.bar{position:sticky;top:0;z-index:4;background:var(--bar);padding:6px max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left))}
+.bar dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-width:1500px;margin:0 auto}
+.bar dl>div{background:var(--quiet);color:#fff;border-radius:8px;padding:5px 9px 6px}
+.bar dt{font-size:13px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar dd{font-size:18px;font-weight:800;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+.unit{font-size:.8em;font-weight:600}.bar .ok{background:var(--green)}.bar .mid{background:var(--amber);color:var(--onamber)}.bar .bad{background:var(--red);color:#fff;padding:5px 9px 6px;border-radius:8px}
+.bar p{max-width:1500px;height:22px;margin:4px auto 0;font-size:15px;line-height:22px;text-align:center;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar p.loud{color:var(--ink);font-weight:700}
 .move{display:none;margin-left:auto}.moving .move{display:flex}.moving .move+.fold{margin-left:0}.moving .card>header small{display:none}
 .live{display:grid;gap:9px}.live+.live{border-top:1px solid var(--line);padding-top:14px}
 .live h3{font-size:18px;font-weight:700;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}#pbtn .b{min-height:60px;font-size:20px}#pbtn .b:disabled{opacity:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}#pbtn .b{min-height:54px;font-size:19px;padding-inline:8px}#pbtn .b:disabled{opacity:1}
 .nums{display:flex;flex-wrap:wrap;gap:4px 18px;font-variant-numeric:tabular-nums;color:var(--dim)}.nums b{color:var(--ink);font-weight:600}
 .note{color:var(--dim);font-size:15px}
 
-.ing{display:grid;gap:8px}.ing+.ing{border-top:1px solid var(--line);padding-top:12px}
-.ing .head{display:flex;align-items:center;gap:8px;min-height:30px}
-.ing h3{font-size:18px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ing .tag:last-child{margin-left:auto}
+#ings{display:grid}.ing{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;align-items:center;min-height:54px}.ing+.ing{border-top:1px solid var(--line)}
+.ing h3{font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ing .b{min-height:44px;padding:0 12px;font-size:16px}.ing .b.mu{min-width:104px}
+.deskline{display:flex;align-items:center;gap:9px;border-top:1px solid var(--line);padding-top:9px}.deskline h3{font-size:16px;font-weight:700}
 .mini{background:none;border:0;color:var(--dim);cursor:pointer;width:36px;height:36px;margin:-4px 0;display:grid;place-items:center;flex:none;border-radius:7px}.mini:hover{color:var(--ink)}
-.trio{display:grid;grid-template-columns:1.25fr 1.1fr .8fr;gap:7px}.trio .b{padding-inline:6px}.trio .b svg{width:20px;height:20px}
-.b[aria-pressed=true].shown{background:var(--green)}.b[aria-pressed=true].muted{background:var(--red)}
+.b[aria-pressed=true].muted{background:var(--red)}
 
-.scenes{display:grid;gap:8px}.scenes .b{overflow-wrap:anywhere}.scenes [aria-current]{background:var(--green);color:#fff}
+.scenes{grid-template-columns:repeat(auto-fill,minmax(176px,1fr))}.scenes>.note{grid-column:1/-1}
+.sc{min-height:58px!important;justify-content:flex-start!important;text-align:left!important;padding:6px 12px!important;gap:11px!important}.sc svg{width:22px;height:22px}.sc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sc small{display:block;font-size:14px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+.sc.k-low{background:var(--amber);color:var(--onamber)}.sc.k-low:hover{background:var(--amberh)}.sc.k-brb{background:var(--brb)}.sc.k-soon{background:var(--soon)}.sc.k-other,.sc.none{background:var(--quiet)}.sc.k-brb:hover,.sc.k-soon:hover,.sc.k-other:hover,.sc.none:hover{filter:brightness(1.15)}
+.sc[aria-current]{background:var(--green)!important;color:#fff!important;box-shadow:inset 0 0 0 3px #fff}
 .look{position:relative;aspect-ratio:16/9;background:#000;border-radius:7px;overflow:hidden;display:grid;place-items:center;color:var(--dim);text-align:center}
 .look img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .plot{position:relative;height:250px;touch-action:pan-y}.plot svg{display:block;width:100%;height:100%}
@@ -81,7 +84,7 @@ button.b,a.b{display:inline-flex;align-items:center;justify-content:center;gap:8
 .tip{position:absolute;top:6px;pointer-events:none;background:#000;color:#fff;border-radius:5px;padding:4px 8px;font-size:14px;white-space:nowrap}
 
 footer{position:sticky;bottom:0;z-index:4;margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:var(--bar);padding:9px 14px max(9px,env(safe-area-inset-bottom))}
-footer .tag{font-size:15px;padding:8px 14px;font-variant-numeric:tabular-nums}
+
 
 label,.lab{font-weight:600;display:block;margin-bottom:5px}
 input[type=text],input[type=password],input[type=number],select{width:100%;min-height:44px;font:16px/1.2 inherit;font-family:inherit;color:var(--ink);background:var(--field);border:1px solid var(--edge);border-radius:8px;padding:6px 11px}
@@ -100,10 +103,12 @@ dialog header{display:flex;align-items:center;justify-content:space-between;padd
 .qr{background:#fff;border-radius:10px;padding:14px;width:min(100%,290px);margin:0 auto}.qr svg{display:block;width:100%;height:auto}
 .toast{position:fixed;z-index:30;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:9px;width:max-content;max-width:min(92vw,560px);text-align:center;font-weight:600}
 
+@media(min-width:621px){.bar{top:59px}}
 @media(min-width:1021px){.look{aspect-ratio:auto;height:clamp(250px,34vh,480px)}.plot{height:clamp(250px,34vh,480px)}}
-@media(max-width:900px){.stats{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:10px 12px}.stat dd{font-size:19px}.stat small{font-size:14px}}
-@media(max-width:1020px){main{grid-template-columns:minmax(0,1fr)}.card,#p-look,#p-rate,.half{grid-column:1/-1}}
-@media(max-width:620px){main{padding:10px;gap:10px}nav{gap:0;padding-inline:8px}nav h1,nav .to{display:none}nav button{font-size:16px}#pbtn .b{min-height:56px}nav button{padding:0 11px}nav #power{margin-left:auto}nav #power span,nav #out span{display:none}.in{padding:12px}.card>header{padding-left:12px}.plot{height:210px}}
+@media(max-width:1020px){main{grid-template-columns:minmax(0,1fr)}.card,#p-scene,#p-live,#p-look,#p-rate,.half{grid-column:1/-1}}
+@media(max-width:620px){main{padding:7px;gap:7px}nav{position:static;gap:0;padding:3px 8px;padding-top:max(3px,env(safe-area-inset-top));border-bottom:0}.bar{padding-block:5px}.bar dl>div,.bar .bad{padding:4px 7px 5px}.bar dd{font-size:16px}.scenes{grid-template-columns:1fr 1fr}.sc{padding:5px 9px!important;gap:8px!important;font-size:17px!important}.ing .b.mu{min-width:0}.ing .b span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}nav h1,nav .to{display:none}nav button{font-size:16px}#pbtn .b{min-height:52px}nav button{padding:0 11px}nav #power{margin-left:auto}nav #power span,nav #out span{display:none}.in{padding:8px}.card>header{padding-left:10px}.plot{height:190px}}
+@media(max-width:480px){.unit{display:none}.sc svg{width:20px;height:20px}}
+@media(max-width:380px){nav button{padding:0 8px;font-size:15px}.bar dd{font-size:15px}.sc{font-size:16px!important;padding:5px 7px!important;gap:6px!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -135,18 +140,17 @@ dialog header{display:flex;align-items:center;justify-content:space-between;padd
   <p class="strip job" id="job" role="status" hidden></p>
   <p class="strip" id="askstrip" hidden>One step left so nobody else needs Tailscale: <a id="asklink" target="_blank" rel="noopener" style="color:inherit">turn on Funnel</a></p>
 
+  <div class="bar" id="bar"><dl aria-label="Stream status"><div id="s-live"><dt>Stream</dt><dd></dd></div><div id="s-out"><dt>Going out</dt><dd></dd></div><div id="s-in"><dt></dt><dd></dd></div><div id="s-health"><dt>Connection</dt><dd></dd></div></dl><p id="why2" role="status"></p></div>
   <main id="dash">
-    <dl class="stats" aria-label="Status"><div class="stat" id="s-live"><dt>Stream</dt><dd></dd><small></small></div><div class="stat" id="s-out"><dt>Going out</dt><dd></dd><small></small></div><div class="stat" id="s-in"><dt>On screen</dt><dd></dd><small></small></div><div class="stat" id="s-health"><dt>Connection</dt><dd></dd><small></small></div></dl>
-    <section class="card" id="p-live"><header><h2>Stream</h2></header><div class="in">
-      <div class="live"><h3><span id="livehead">Your stream</span> <span class="tag idle" id="ptag"></span></h3><p class="nums" id="pnums" hidden></p>
-        <button class="b go wide" id="on" hidden>Turn on manager OBS</button>
-        <div class="two" id="pbtn"><button class="b start" id="pstart"></button><button class="b stop" id="pstop"></button></div>
-        <p class="note" id="goes" hidden></p></div>
-      <div class="live"><h3>Desktop OBS <span class="tag idle" id="dtag"></span></h3><p class="note" id="dnote"></p>
-        <button class="b go wide" id="droute" hidden>Send desktop to the manager</button></div>
+    <section class="card" id="p-scene"><header><h2>Scenes</h2><span class="tag name" id="scenetag"></span></header><div class="in scenes" id="scenes"></div></section>
+    <section class="card" id="p-live"><header><h2>Stream</h2><span class="tag idle" id="ptag"></span></header><div class="in">
+      <button class="b go wide" id="on" hidden>Turn on manager OBS</button>
+      <div class="two" id="pbtn"><button class="b start" id="pstart"></button><button class="b stop" id="pstop"></button></div>
+      <p class="note" id="goes" hidden></p>
+      <div class="deskline"><h3>Desktop OBS</h3><span class="tag idle" id="dtag"></span></div><p class="note" id="dnote"></p>
+      <button class="b go wide" id="droute" hidden>Send desktop to the manager</button>
     </div></section>
-    <section class="card" id="p-ing"><header><h2>Ingests</h2><small id="ingsum"></small></header><div class="in" id="ings"></div><div class="in" id="moring" style="padding-top:0"><button class="b quiet" type="button" id="more"></button></div></section>
-    <section class="card" id="p-scene"><header><h2>Scene</h2><span class="tag name" id="scenetag"></span></header><div class="in scenes" id="scenes"></div></section>
+    <section class="card" id="p-ing"><header><h2>Ingests</h2><small id="ingsum"></small></header><div class="in"><div id="ings"></div><button class="b quiet" type="button" id="more"></button></div></section>
     <section class="card" id="p-look"><header><h2>Monitor</h2><small>What viewers see, no sound</small></header><div class="in"><div class="look"><p id="looknote"></p><img id="shot" alt="What the manager OBS is showing" hidden></div></div></section>
     <section class="card" id="p-rate"><header><h2>Ingest bitrate</h2><small id="ratenote"></small></header><div class="in"><div class="plot" id="plot" role="img" tabindex="0"></div></div></section>
   </main>
@@ -235,7 +239,7 @@ dialog header{display:flex;align-items:center;justify-content:space-between;padd
       <div class="row"><button class="b" id="trybeep">Test the beep</button></div></div></section>
   </main>
 
-  <footer><button class="b go" type="button" id="donemove" hidden style="min-height:44px">Done moving</button><span class="tag" id="f-live"></span><span class="tag" id="f-ing"></span></footer>
+  <footer id="foot" hidden><button class="b go" type="button" id="donemove">Done moving</button></footer>
 </div>
 
 <dialog id="modbox" aria-labelledby="modboxname"><header><h2 id="modboxname"></h2><button class="mini" id="modshut" aria-label="Close" style="margin:0;width:44px;height:44px"></button></header><div class="in">
@@ -330,11 +334,11 @@ document.addEventListener('visibilitychange',()=>{lookNow();if(!document.hidden&
 /* ---------- look, and moving cards around ---------- */
 const look=k=>{k==='plain'?delete document.documentElement.dataset.look:document.documentElement.dataset.look=k;store.set('look',k==='plain'?null:k);document.querySelectorAll('[data-look-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lookPick===k));document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bar').trim();if(S&&tab==='dash')plot()};
 document.querySelectorAll('[data-look-pick]').forEach(b=>b.onclick=()=>look(b.dataset.lookPick));
-const CARDS=['p-live','p-ing','p-scene','p-look','p-rate'];let order=(store.get('order')||'').split(',').filter(x=>CARDS.includes(x));if(new Set(order).size!==CARDS.length)order=[...CARDS];
-const lay=()=>{for(const id of order)$('dash').append($(id));store.set('order',order.join()===CARDS.join()?null:order.join())};
+const CARDS=['p-scene','p-live','p-ing','p-look','p-rate'];let order=(store.get('order2')||'').split(',').filter(x=>CARDS.includes(x));if(new Set(order).size!==CARDS.length)order=[...CARDS];
+const lay=()=>{for(const id of order)$('dash').append($(id));store.set('order2',order.join()===CARDS.join()?null:order.join())};
 for(const id of CARDS){const h=$(id).querySelector('header'),n=h.querySelector('h2').textContent,mk=(d,label,path)=>{const b=el('button',{className:'mini',type:'button',ariaLabel:`Move ${n} ${label}`},icon(path));b.onclick=()=>{const i=order.indexOf(id),j=i+d;if(j<0||j>=order.length)return;[order[i],order[j]]=[order[j],order[i]];lay();b.focus();if(S)plot()};return b};
   h.querySelector('.fold').before(el('div',{className:'move'},mk(-1,'earlier','back'),mk(1,'later','fwd')))}
-const moving=on=>{$('dash').classList.toggle('moving',on);$('donemove').hidden=!on};
+const moving=on=>{$('dash').classList.toggle('moving',on);$('foot').hidden=!on};
 $('arrange').onclick=()=>{show('dash');moving(true)};$('unarrange').onclick=()=>{order=[...CARDS];lay();toast('Cards are back in their usual order')};$('donemove').onclick=()=>moving(false);lay();
 
 /* ---------- connection health ---------- */
@@ -344,16 +348,16 @@ function health(L,air,lv){
   if(!ws)return['bad','No link','This page lost your PC'];
   if(L.on){past.push([L.dropped,L.frames]);if(past.length>11)past.shift();if(past.length>1&&L.frames<past.at(-2)[1])past=[[L.dropped,L.frames]]}else past=[];
   const a=past[0],b=past.at(-1),lost=past.length>2&&b[1]>a[1]?(b[0]-a[0])/(b[1]-a[1])*100:0;
-  if(L.on&&L.retrying)return['bad','Reconnecting','Your PC lost Twitch and is trying again'];
+  if(L.on&&L.retrying)return['bad','Retrying','Your PC lost Twitch and is trying again'];
   if(lost>=5)return['bad','Poor',`Your PC is dropping ${lost.toFixed(0)}% of the video`];
-  if(L.on&&lv==='off')return['bad','Signal gone',`${air.name} stopped sending`];
+  if(L.on&&lv==='off')return['bad','Gone',`${air.name} stopped sending`];
   if(lost>=1)return['mid','Unsteady',`Your PC is dropping ${lost.toFixed(1)}% of the video`];
-  if(lv==='mid')return['mid','Weak signal',`${air.name} is under ${kb(S.set.lowKbps)} kbps`];
+  if(lv==='mid')return['mid','Weak',`${air.name} is under ${kb(S.set.lowKbps)} kbps`];
   const h=S.hist.slice(-15),avg=h.reduce((x,y)=>x+y,0)/h.length;if(lv==='ok'&&h.every(Boolean)&&Math.min(...h)<avg*.55)return['mid','Unsteady',`${air.name} keeps dipping`];
   if(lv==='off')return['','Waiting','Nothing is sending yet'];
   return['ok','Good',L.on?'Nothing dropped in the last 10 seconds':'Ready to go live'];
 }
-function stat(id,cls,big,small){const e=$(id);e.className='stat '+cls;e.children[1].textContent=big;e.children[1].title=big;e.children[2].textContent=small}
+function stat(id,cls,big,top){const e=$(id);e.className=cls;const[,num,unit]=/^([\d,]+)( kbps)$/.exec(big)||[,big,''];e.children[1].replaceChildren(num,...(unit?[el('span',{className:'unit',textContent:unit})]:[]));e.children[1].title=big;if(top)e.children[0].textContent=top}
 
 /* ---------- stream buttons ---------- */
 const sig={};const changed=(k,v)=>{const s=JSON.stringify(v);if(sig[k]===s)return false;sig[k]=s;return true};
@@ -388,44 +392,43 @@ function draw(){
   $('job').hidden=!S.task;$('job').textContent=S.task;
   $('dest').textContent=places().length&&on?'Streams to '+list(places()):'';
   $('power').hidden=!on||!boss;$('power').lastChild.textContent='Turn off manager OBS';$('power').setAttribute('aria-label','Turn off manager OBS');
-  $('f-live').className='tag '+(L.on?(L.retrying?'mid':'ok'):'');$('f-live').textContent=L.on?`${L.retrying?'Reconnecting':'Live '+clock(L.ms)}`:'Stream offline';
-  $('f-ing').className='tag '+(lv==='off'?'':lv);$('f-ing').textContent=lv==='off'?`${air.name} offline`:`${air.name} ${kb(air.kbps)} kbps`;
+  stat('s-live',L.on?(L.retrying?'mid':'ok'):'',L.on?clock(L.ms):'Offline',L.on?(L.retrying?'Reconnecting':'Live'):'Stream');
+  stat('s-out',L.on?(L.kbps?'ok':'bad'):'',`${kb(L.kbps||0)} kbps`,'Going out');
+  stat('s-in',lv==='off'?(L.on?'bad':''):lv,lv==='off'?'Offline':`${kb(air.kbps)} kbps`,air.name);
+  const hh=health(L,air,lv);stat('s-health',hh[0],hh[1]);$('why2').className=['mid','bad'].includes(hh[0])?'loud':'';$('why2').textContent=hh[2];
   document.title=L.on?`Live ${clock(L.ms)}: Toolkit`:'Toolkit: Dragsterjack';
   if(tab==='ing')return drawIngests();
   if(tab==='set')return drawSettings();
 
-  stat('s-live',L.on?(L.retrying?'mid':'ok'):'',L.on?(L.retrying?'Reconnecting':'Live'):'Offline',L.on?clock(L.ms):on?'Ready':'Manager OBS is off');
-  stat('s-out',L.on?(L.kbps?'ok':'bad'):'',L.on?`${kb(L.kbps)} kbps`:'0 kbps',places().length?'To '+list(places()):'No stream key yet');
-  stat('s-in',lv==='off'?(L.on?'bad':''):lv,!on?'Nothing':S.scene||'Nothing',lv==='off'?(S.scene===air.scene?'Offline':`${air.name} offline`):`${S.scene===air.scene?'':air.name+', '}${kb(air.kbps)} kbps`);
-  stat('s-health',...health(L,air,lv));
   const t=$('ptag');t.className='tag '+(L.on?(L.retrying?'mid':'ok'):'idle');t.textContent=!on?'Manager OBS off':L.on?(L.retrying?'Reconnecting':'Live'):'Offline';
   $('pstart').disabled=L.on||!!S.task;$('pstop').disabled=!L.on;if(!L.on&&sure)calm();
-  $('pnums').hidden=!L.on;if(L.on)$('pnums').replaceChildren(el('b',{textContent:clock(L.ms)}),el('span',{textContent:`${kb(L.kbps)} kbps`}),el('span',{textContent:`${L.frames?(L.dropped/L.frames*100).toFixed(1):0}% dropped`}));
   $('on').hidden=on||!!S.task||!boss;$('on').textContent=ph.installed?'Turn on manager OBS':'Set up manager OBS (235 MB download)';$('pbtn').hidden=!on||!S.me.live;
   const x=S.extras,down=L.on&&x.live<x.names.length;$('goes').hidden=!on;$('goes').textContent=!S.key?(boss?'Before your first stream, open Settings and press Copy everything.':'Not set up yet.'):down?`Live on ${S.dest}, but ${list(x.names)} ${x.names.length>1?"aren't all":"isn't"} connected.`:`${L.on?'Live on':'Goes to'} ${list(places())}.`;
   const k=$('dtag');k.className='tag '+(!d.up||!d.on?'idle':d.routed?'ok':'mid');k.textContent=!d.up?'Closed':d.on?(d.routed?'Sending':'On its own'):'Not sending';
-  $('dnote').textContent=deskWords(d);$('droute').hidden=!d.up||d.routed||!boss;$('droute').disabled=d.on||!!S.task;
+  $('dnote').textContent=deskWords(d);$('dnote').hidden=d.up&&d.routed&&d.on;$('droute').hidden=!d.up||d.routed||!boss;$('droute').disabled=d.on||!!S.task;
 
   $('ingsum').textContent=S.receiver?`${S.ingests.filter(p=>p.online).length} of ${S.ingests.length} connected`:'Starting';
-  const use=inUse(),off=S.ingests.length-use.length;$('moring').hidden=S.ingests.length<=4||(allIn?false:!off);$('more').textContent=allIn?'Show fewer':`${off} more ingest${off===1?'':'s'}`;
+  const use=inUse(),off=S.ingests.length-use.length;$('more').hidden=S.ingests.length<=4||(allIn?false:!off);$('more').textContent=allIn?'Show fewer':`${off} more ingest${off===1?'':'s'}`;
   if(changed('ings',use.map(p=>[p.id,p.name,on,boss])))$('ings').replaceChildren(...use.map(p=>ingestRow(p,on)));
   for(const p of S.ingests){const r=$('in-'+p.id);if(!r)continue;const v=level(p),t=r.querySelector('.tag');t.className='tag '+(v==='off'?'idle':v);t.textContent=v==='off'?'Offline':`${kb(p.kbps)} kbps`;
-    const[s,m]=r.querySelectorAll('.trio .b'),shown=on&&S.scene===p.scene;s.setAttribute('aria-pressed',shown);s.lastChild.textContent=shown?'On screen':'Show';
-    if(m.dataset.m!==String(p.muted)){m.dataset.m=p.muted;m.replaceChildren(icon(p.muted?'mute':'mic'),el('span',{textContent:p.muted?'Muted':'Mute'}))}m.setAttribute('aria-pressed',p.muted)}
+    const m=r.querySelector('.mu');if(m.dataset.m!==String(p.muted)){m.dataset.m=p.muted;m.replaceChildren(icon(p.muted?'mute':'mic'),el('span',{textContent:p.muted?'Muted':'Mute'}))}m.setAttribute('aria-pressed',p.muted);m.setAttribute('aria-label',`${p.muted?'Unmute':'Mute'} ${p.name}`)}
 
   $('scenetag').hidden=!on;$('scenetag').textContent=S.scene;
   const K={ingest:'cam',low:'low',brb:'film',soon:'clock',other:'box'};
   const gone=new Set(S.ingests.filter(p=>!use.includes(p)).map(p=>p.scene)),list2=S.scenes.filter(x=>!gone.has(x.name));
-  if(changed('scenes',[list2,S.scene,on]))$('scenes').replaceChildren(...(on?list2.map(s=>{const cur=s.name===S.scene,b=el('button',{className:'b',type:'button'},icon(cur?'ok':K[s.kind]),el('span',{textContent:s.name}));if(cur)b.setAttribute('aria-current','true');b.onclick=()=>press(b,'scene',{name:s.name});return b}):[el('p',{className:'note',textContent:'Turn on the manager OBS to see your scenes.'})]));
+  // Buttons are only rebuilt when the list changes, so one never moves or swaps out under your thumb.
+  if(changed('scenes',[list2,on]))$('scenes').replaceChildren(...(on?list2.map(s=>{const b=el('button',{className:'b sc k-'+s.kind,type:'button'},icon(K[s.kind]),el('span',{},s.name,el('small')));b.dataset.scene=s.name;b.onclick=()=>press(b,'scene',{name:s.name});return b}):[el('p',{className:'note',textContent:'Turn on the manager OBS to see your scenes.'})]));
+  const SUB={low:'Weak signal',brb:'Your clips',soon:'Intro',other:'Your scene'};
+  for(const b of $('scenes').querySelectorAll('.sc')){const n=b.dataset.scene,p=S.ingests.find(x=>x.scene===n),cur=n===S.scene,v=p?level(p):'';cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current');b.classList.toggle('none',!!p&&v==='off');
+    const want=cur?'ok':K[list2.find(x=>x.name===n)?.kind]||'box';if(b.dataset.i!==want){b.dataset.i=want;b.firstChild.replaceWith(icon(want))}
+b.querySelector('small').textContent=p?(v==='off'?'Offline':`${kb(p.kbps)} kbps`):cur?'On screen':SUB[list2.find(x=>x.name===n)?.kind]||''}
   $('looknote').textContent=on?'Waiting for a picture':'Manager OBS is off';if(!on)$('shot').hidden=true;
   plot();
 }
 function renameBox(p,after){const i=el('input',{type:'text',className:'grow',value:p.name,maxLength:40,ariaLabel:'Ingest name'}),b=el('button',{className:'b',textContent:'Save'}),f=el('form',{className:'row grow'},i,b);f.onsubmit=async e=>{e.preventDefault();await press(b,'rename',{id:p.id,name:i.value});after()};setTimeout(()=>{i.focus();i.select()});return f}
 function ingestRow(p,on){
-  const mini=(k,label,fn)=>{const b=el('button',{className:'mini',type:'button',ariaLabel:`${label} ${p.name}`},icon(k));b.onclick=fn;return b};
-  const btn=(k,t,cls,fn)=>{const b=el('button',{className:'b '+cls,type:'button',disabled:!on},icon(k),el('span',{textContent:t}));b.onclick=()=>fn(b);return b};
-  const head=el('div',{className:'head'},el('h3',{textContent:p.name}),...(S.me.owner?[mini('pen','Rename',()=>head.replaceWith(renameBox(p,()=>{delete sig.ings})))]:[]),...(p.id==='desktop'||!S.me.owner?[]:[mini('qr','Connect',()=>openQr(p.id))]),el('span',{className:'tag'}));
-  return el('div',{className:'ing',id:'in-'+p.id},head,el('div',{className:'trio'},btn('eye','Show','shown',b=>press(b,'show',{id:p.id})),btn('mic','Mute','muted',b=>press(b,'mute',{id:p.id,on:!S.ingests.find(x=>x.id===p.id)?.muted})),btn('fix','Fix','fix',b=>press(b,'fix',{id:p.id},`Reloading ${p.name}`))));
+  const btn=(k,t,cls,fn)=>{const b=el('button',{className:'b '+cls,type:'button',disabled:!on,ariaLabel:`${t} ${p.name}`,title:t},icon(k),el('span',{textContent:t}));b.onclick=()=>fn(b);return b};
+  return el('div',{className:'ing',id:'in-'+p.id},el('h3',{textContent:p.name}),el('span',{className:'tag'}),btn('mic','Mute','mu muted',b=>press(b,'mute',{id:p.id,on:!S.ingests.find(x=>x.id===p.id)?.muted})),btn('fix','Fix','fix',b=>press(b,'fix',{id:p.id},`Reloading ${p.name}`)));
 }
 
 /* ---------- bitrate graph ---------- */
